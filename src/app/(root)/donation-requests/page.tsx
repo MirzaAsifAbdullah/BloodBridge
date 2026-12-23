@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { getData } from "@/lib/fetch";
 import { formatDonationDate, type DonationRequest } from "@/lib/donation";
+import TablePagination from "@/components/dashboard/TablePagination";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,10 +29,19 @@ import {
 
 type RequestsResponse = {
   requests: DonationRequest[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
 };
+
+const PAGE_SIZE = 9;
 
 const DonationRequestsPage = () => {
   const [requests, setRequests] = useState<DonationRequest[]>([]);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
+  const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
@@ -41,14 +51,28 @@ const DonationRequestsPage = () => {
 
     const loadRequests = async () => {
       try {
-        const data = await getData<RequestsResponse>("/requests");
+        const data = await getData<RequestsResponse>(
+          `/requests?page=${page}&limit=${PAGE_SIZE}`
+        );
         if (!active) return;
 
+        // If the current page no longer exists (e.g. requests were fulfilled),
+        // move back to the last available page.
+        if (data.totalPages > 0 && page > data.totalPages) {
+          setPage(data.totalPages);
+          return;
+        }
+
         setRequests(data.requests || []);
+        setTotal(data.total || 0);
+        setTotalPages(data.totalPages || 0);
         setError("");
       } catch (err) {
         if (!active) return;
 
+        setRequests([]);
+        setTotal(0);
+        setTotalPages(0);
         setError(
           err instanceof Error
             ? err.message
@@ -64,12 +88,19 @@ const DonationRequestsPage = () => {
     return () => {
       active = false;
     };
-  }, [reloadKey]);
+  }, [page, reloadKey]);
 
   const handleRetry = () => {
     setLoading(true);
     setError("");
     setReloadKey((count) => count + 1);
+  };
+
+  const handlePageChange = (nextPage: number) => {
+    if (nextPage === page || loading) return;
+    setLoading(true);
+    setError("");
+    setPage(nextPage);
   };
 
   return (
@@ -94,7 +125,7 @@ const DonationRequestsPage = () => {
       {/* Loading state */}
       {loading && (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {[1, 2, 3, 4, 5, 6].map((item) => (
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((item) => (
             <div
               key={item}
               className="h-72 animate-pulse rounded-2xl border border-red-100 bg-white shadow-sm"
@@ -142,7 +173,8 @@ const DonationRequestsPage = () => {
 
       {/* Requests grid */}
       {!loading && !error && requests.length > 0 && (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {requests.map((request) => (
             <Card
               key={request._id}
@@ -221,6 +253,17 @@ const DonationRequestsPage = () => {
               </CardFooter>
             </Card>
           ))}
+          </div>
+
+          <TablePagination
+            page={page}
+            totalPages={totalPages}
+            total={total}
+            pageSize={PAGE_SIZE}
+            loading={loading}
+            itemLabel="pending requests"
+            onPageChange={handlePageChange}
+          />
         </div>
       )}
     </section>
