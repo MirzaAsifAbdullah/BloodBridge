@@ -1,5 +1,5 @@
-
 import React from "react";
+import Navbar from "@/components/all-components/Navbar";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -7,8 +7,9 @@ interface LayoutProps {
 
 const Layout = ({ children }: LayoutProps) => {
   return (
-    <div>
-      {children}
+    <div className="flex flex-1 flex-col">
+      <Navbar />
+      <main className="flex flex-1 flex-col">{children}</main>
     </div>
   );
 };
