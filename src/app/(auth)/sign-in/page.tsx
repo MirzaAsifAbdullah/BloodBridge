@@ -30,8 +30,8 @@ export default function LoginPage() {
         throw new Error(error.message);
       }
 
-      // Redirect to home page
-      window.location.href = "/";
+      // Redirect to dashboard (role-based redirect happens there)
+      window.location.href = "/dashboard";
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Something went wrong"

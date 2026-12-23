@@ -1,10 +1,7 @@
+import OverviewWelcome from "@/components/dashboard/OverviewWelcome";
+
 const DonorOverviewPage = () => {
-  return (
-    <div>
-      <h1 className="text-2xl font-semibold">Donor – Overview</h1>
-      <p className="mt-2 text-sm text-zinc-600">Route: /dashboard/donor/overview</p>
-    </div>
-  );
+  return <OverviewWelcome role="donor" />;
 };
 
 export default DonorOverviewPage;

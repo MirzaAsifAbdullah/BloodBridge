@@ -5,11 +5,7 @@ interface DashboardLayoutProps {
 }
 
 const DashboardLayout = ({ children }: DashboardLayoutProps) => {
-  return (
-    <div className="min-h-screen">
-      <main className="mx-auto w-full max-w-6xl px-4 py-8">{children}</main>
-    </div>
-  );
+  return <div className="min-h-screen">{children}</div>;
 };
 
 export default DashboardLayout;
