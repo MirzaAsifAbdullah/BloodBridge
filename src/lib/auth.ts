@@ -20,6 +20,26 @@ export const auth = betterAuth({
         defaultValue: "donor",
         input: false,
       },
+      bloodGroup: {
+        type: "string",
+        required: false,
+        input: true,
+      },
+      district: {
+        type: "string",
+        required: false,
+        input: true,
+      },
+      upazila: {
+        type: "string",
+        required: false,
+        input: true,
+      },
+      blocked: {
+        type: "boolean",
+        defaultValue: false,
+        input: false,
+      },
     },
   },
 });

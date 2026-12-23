@@ -1,7 +1,7 @@
 import OverviewWelcome from "@/components/dashboard/OverviewWelcome";
 
-const DonorOverviewPage = () => {
+const DonorDashboardPage = () => {
   return <OverviewWelcome role="donor" />;
 };
 
-export default DonorOverviewPage;
+export default DonorDashboardPage;

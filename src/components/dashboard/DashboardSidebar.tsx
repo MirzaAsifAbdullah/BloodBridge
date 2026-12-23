@@ -3,7 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, LogOut, UserRound } from "lucide-react";
+import {
+  ClipboardList,
+  Droplets,
+  LayoutDashboard,
+  LogOut,
+  PlusCircle,
+  UserRound,
+  Users,
+} from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import {
   Sidebar,
@@ -18,31 +26,70 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
-type Role = "admin" | "donor" | "volunteer";
+export type DashboardRole = "admin" | "donor" | "volunteer";
 
-const roleConfig: Record<Role, { title: string; basePath: string }> = {
-  admin: { title: "Admin Dashboard", basePath: "/dashboard/admin/overview" },
-  donor: { title: "Donor Dashboard", basePath: "/dashboard/donor/overview" },
+const roleConfig: Record<
+  DashboardRole,
+  {
+    title: string;
+    links: { label: string; href: string; icon: typeof LayoutDashboard }[];
+  }
+> = {
+  admin: {
+    title: "Admin Dashboard",
+    links: [
+      { label: "Dashboard", href: "/dashboard/admin", icon: LayoutDashboard },
+      { label: "All Users", href: "/dashboard/admin/all-users", icon: Users },
+      {
+        label: "All Blood Donation Requests",
+        href: "/dashboard/admin/all-blood-donation-requests",
+        icon: Droplets,
+      },
+      { label: "Profile", href: "/dashboard/admin/profile", icon: UserRound },
+    ],
+  },
+  donor: {
+    title: "Donor Dashboard",
+    links: [
+      { label: "Dashboard", href: "/dashboard/donor", icon: LayoutDashboard },
+      {
+        label: "My Donation Requests",
+        href: "/dashboard/donor/my-donation-requests",
+        icon: ClipboardList,
+      },
+      {
+        label: "Create Donation Request",
+        href: "/dashboard/donor/create-donation-request",
+        icon: PlusCircle,
+      },
+      { label: "Profile", href: "/dashboard/donor/profile", icon: UserRound },
+    ],
+  },
   volunteer: {
     title: "Volunteer Dashboard",
-    basePath: "/dashboard/volunteer/overview",
+    links: [
+      {
+        label: "Dashboard",
+        href: "/dashboard/volunteer",
+        icon: LayoutDashboard,
+      },
+      {
+        label: "All Blood Donation Requests",
+        href: "/dashboard/volunteer/all-blood-donation-requests",
+        icon: Droplets,
+      },
+      { label: "Profile", href: "/dashboard/volunteer/profile", icon: UserRound },
+    ],
   },
 };
 
-const DashboardSidebar = ({ role }: { role: Role }) => {
+const DashboardSidebar = ({ role }: { role: DashboardRole }) => {
   const pathname = usePathname();
   const router = useRouter();
   const { data: session } = authClient.useSession();
   const user = session?.user;
 
-  const { title, basePath } = roleConfig[role];
-
-  const profilePath = basePath.replace("/overview", "/profile");
-
-  const links = [
-    { label: "Overview", href: basePath, icon: LayoutDashboard },
-    { label: "Profile", href: profilePath, icon: UserRound },
-  ];
+  const { title, links } = roleConfig[role];
 
   const handleLogout = async () => {
     await authClient.signOut();

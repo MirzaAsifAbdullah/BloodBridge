@@ -1,7 +1,7 @@
 import OverviewWelcome from "@/components/dashboard/OverviewWelcome";
 
-const AdminOverviewPage = () => {
+const AdminDashboardPage = () => {
   return <OverviewWelcome role="admin" />;
 };
 
-export default AdminOverviewPage;
+export default AdminDashboardPage;

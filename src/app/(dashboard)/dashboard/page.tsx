@@ -5,30 +5,31 @@ import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 
 const roleRoutes: Record<string, string> = {
-  admin: "/dashboard/admin/overview",
-  donor: "/dashboard/donor/overview",
-  volunteer: "/dashboard/volunteer/overview",
+  admin: "/dashboard/admin",
+  donor: "/dashboard/donor",
+  volunteer: "/dashboard/volunteer",
 };
 
 const DashboardPage = () => {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
+  const user = session?.user;
+  const role = (user as { role?: string } | undefined)?.role || "donor";
 
   useEffect(() => {
     if (isPending) return;
 
-    if (!session?.user) {
+    if (!user) {
       router.replace("/sign-in");
       return;
     }
 
-    const role = (session.user as { role?: string }).role || "donor";
-    router.replace(roleRoutes[role] ?? "/dashboard/donor");
-  }, [isPending, session, router]);
+    router.replace(roleRoutes[role] || roleRoutes.donor);
+  }, [isPending, user, role, router]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50">
-      <p className="text-sm text-gray-500">Redirecting to your dashboard...</p>
+    <div className="flex min-h-[50vh] items-center justify-center">
+      <p className="text-sm text-gray-500">Loading dashboard...</p>
     </div>
   );
 };
