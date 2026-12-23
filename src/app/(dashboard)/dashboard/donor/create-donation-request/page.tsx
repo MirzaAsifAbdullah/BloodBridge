@@ -6,6 +6,10 @@ import { HeartPulse, Send } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { postData } from "@/lib/action";
 import { toast } from "@/components/ui/toast";
+import DonationRequestFields, {
+  inputClass,
+  requiredRequestFields,
+} from "@/components/dashboard/DonationRequestFields";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -16,24 +20,6 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-
-const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
-
-const inputClass =
-  "h-10 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus-visible:border-red-400 focus-visible:ring-2 focus-visible:ring-red-100 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500";
-
-const requiredFields = [
-  { key: "recipientName", label: "Recipient Name" },
-  { key: "mobileNumber", label: "Mobile Number" },
-  { key: "recipientDistrict", label: "Recipient District" },
-  { key: "recipientUpazila", label: "Recipient Upazila" },
-  { key: "hospitalName", label: "Hospital Name" },
-  { key: "fullAddress", label: "Full Address" },
-  { key: "bloodGroup", label: "Blood Group" },
-  { key: "donationDate", label: "Donation Date" },
-  { key: "donationTime", label: "Donation Time" },
-];
 
 const CreateDonationRequestPage = () => {
   const { data: session, isPending } = authClient.useSession();
@@ -57,7 +43,7 @@ const CreateDonationRequestPage = () => {
     }
 
     // Check required fields before submitting
-    for (const field of requiredFields) {
+    for (const field of requiredRequestFields) {
       const value = String(values[field.key] ?? "").trim();
       if (!value) {
         toast.add({
@@ -190,132 +176,7 @@ const CreateDonationRequestPage = () => {
               Recipient Details
             </h2>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <Label htmlFor="recipientName">Recipient Name *</Label>
-                <Input
-                  id="recipientName"
-                  name="recipientName"
-                  type="text"
-                  placeholder="Enter recipient's full name"
-                  required
-                  className={inputClass}
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="mobileNumber">Mobile Number *</Label>
-                <Input
-                  id="mobileNumber"
-                  name="mobileNumber"
-                  type="tel"
-                  placeholder="e.g. 01712345678"
-                  required
-                  className={inputClass}
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="bloodGroup">Blood Group *</Label>
-                <select
-                  id="bloodGroup"
-                  name="bloodGroup"
-                  required
-                  defaultValue=""
-                  className={inputClass}
-                >
-                  <option value="" disabled>
-                    Select blood group
-                  </option>
-                  {bloodGroups.map((group) => (
-                    <option key={group} value={group}>
-                      {group}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="recipientDistrict">Recipient District *</Label>
-                <Input
-                  id="recipientDistrict"
-                  name="recipientDistrict"
-                  type="text"
-                  placeholder="e.g. Dhaka"
-                  required
-                  className={inputClass}
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="recipientUpazila">Recipient Upazila *</Label>
-                <Input
-                  id="recipientUpazila"
-                  name="recipientUpazila"
-                  type="text"
-                  placeholder="e.g. Mirpur"
-                  required
-                  className={inputClass}
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="hospitalName">Hospital Name *</Label>
-                <Input
-                  id="hospitalName"
-                  name="hospitalName"
-                  type="text"
-                  placeholder="Enter hospital name"
-                  required
-                  className={inputClass}
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="fullAddress">Full Address *</Label>
-                <Input
-                  id="fullAddress"
-                  name="fullAddress"
-                  type="text"
-                  placeholder="Enter full address"
-                  required
-                  className={inputClass}
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="donationDate">Donation Date *</Label>
-                <Input
-                  id="donationDate"
-                  name="donationDate"
-                  type="date"
-                  required
-                  className={inputClass}
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="donationTime">Donation Time *</Label>
-                <Input
-                  id="donationTime"
-                  name="donationTime"
-                  type="time"
-                  required
-                  className={inputClass}
-                />
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <Label htmlFor="requestMessage">Request Message (optional)</Label>
-              <Textarea
-                id="requestMessage"
-                name="requestMessage"
-                rows={3}
-                placeholder="Add any extra information for donors"
-                className="min-h-20 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus-visible:border-red-400 focus-visible:ring-2 focus-visible:ring-red-100"
-              />
-            </div>
+            <DonationRequestFields />
           </div>
 
           <div className="flex justify-end border-t border-gray-100 pt-5">

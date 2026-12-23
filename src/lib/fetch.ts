@@ -1,11 +1,7 @@
-// Common backend API link, e.g. http://localhost:5000 (from .env)
+
 export const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-/**
- * Fetch data from the Express backend using a GET request.
- * The "/api" prefix is added automatically.
- * Usage: const data = await getData("/requests");
- */
+
 export async function getData<T = unknown>(
   endpoint: string,
   options?: RequestInit

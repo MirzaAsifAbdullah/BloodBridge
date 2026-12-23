@@ -1,3 +1,38 @@
+export type DonationRequestStatus =
+  | "pending"
+  | "in-progress"
+  | "done"
+  | "canceled";
+
+export const DONATION_REQUEST_STATUS_OPTIONS: {
+  value: DonationRequestStatus;
+  label: string;
+}[] = [
+  { value: "pending", label: "Pending" },
+  { value: "in-progress", label: "In Progress" },
+  { value: "done", label: "Done" },
+  { value: "canceled", label: "Canceled" },
+];
+
+export const getDonationStatusLabel = (status?: string) => {
+  const normalized = normalizeDonationStatus(status);
+  return (
+    DONATION_REQUEST_STATUS_OPTIONS.find((option) => option.value === normalized)
+      ?.label || "Pending"
+  );
+};
+
+export const normalizeDonationStatus = (
+  status?: string
+): DonationRequestStatus => {
+  const value = (status || "").trim().toLowerCase().replace(/[\s_]+/g, "-");
+
+  if (value === "in-progress" || value === "inprogress") return "in-progress";
+  if (value === "done" || value === "completed") return "done";
+  if (value === "canceled" || value === "cancelled") return "canceled";
+  return "pending";
+};
+
 export type DonationRequest = {
   _id: string;
   recipientName: string;
@@ -12,7 +47,7 @@ export type DonationRequest = {
   requestMessage?: string;
   requesterName: string;
   requesterEmail?: string;
-  status: string;
+  status: DonationRequestStatus;
   createdAt?: string;
 };
 

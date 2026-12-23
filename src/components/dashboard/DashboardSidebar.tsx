@@ -54,7 +54,7 @@ const roleConfig: Record<
       { label: "Dashboard", href: "/dashboard/donor", icon: LayoutDashboard },
       {
         label: "My Donation Requests",
-        href: "/dashboard/donor/my-donation-requests",
+        href: "/dashboard/my-donation-requests",
         icon: ClipboardList,
       },
       {
