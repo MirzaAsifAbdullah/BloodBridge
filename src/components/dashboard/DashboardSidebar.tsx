@@ -39,7 +39,11 @@ const roleConfig: Record<
     title: "Admin Dashboard",
     links: [
       { label: "Dashboard", href: "/dashboard/admin", icon: LayoutDashboard },
-      { label: "All Users", href: "/dashboard/all-users", icon: Users },
+      {
+        label: "All Users",
+        href: "/dashboard/admin/all-users",
+        icon: Users,
+      },
       {
         label: "All Blood Donation Requests",
         href: "/dashboard/admin/all-blood-donation-requests",
@@ -54,7 +58,7 @@ const roleConfig: Record<
       { label: "Dashboard", href: "/dashboard/donor", icon: LayoutDashboard },
       {
         label: "My Donation Requests",
-        href: "/dashboard/my-donation-requests",
+        href: "/dashboard/donor/my-donation-requests",
         icon: ClipboardList,
       },
       {
@@ -77,6 +81,11 @@ const roleConfig: Record<
         label: "All Blood Donation Requests",
         href: "/dashboard/volunteer/all-blood-donation-requests",
         icon: Droplets,
+      },
+      {
+        label: "Create Donation Request",
+        href: "/dashboard/volunteer/create-donation-request",
+        icon: PlusCircle,
       },
       { label: "Profile", href: "/dashboard/volunteer/profile", icon: UserRound },
     ],

@@ -5,6 +5,20 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  async redirects() {
+    return [
+      {
+        source: "/dashboard/my-donation-requests",
+        destination: "/dashboard/donor/my-donation-requests",
+        permanent: false,
+      },
+      {
+        source: "/dashboard/all-users",
+        destination: "/dashboard/admin/all-users",
+        permanent: false,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
