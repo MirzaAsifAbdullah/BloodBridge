@@ -41,7 +41,7 @@ const DonationRequestsPage = () => {
 
     const loadRequests = async () => {
       try {
-        const data = await getData<RequestsResponse>("/api/requests");
+        const data = await getData<RequestsResponse>("/requests");
         if (!active) return;
 
         setRequests(data.requests || []);

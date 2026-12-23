@@ -49,7 +49,7 @@ const DonationRequestDetailsContent = () => {
     const loadRequest = async () => {
       try {
         const data = await getData<RequestResponse>(
-          `/api/requests/${encodeURIComponent(id)}`
+          `/requests/${encodeURIComponent(id)}`
         );
         if (!active) return;
 

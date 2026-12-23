@@ -21,7 +21,12 @@ const roleTitles: Record<DashboardRole, string> = {
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
 
-  const role: DashboardRole = pathname.startsWith("/dashboard/admin")
+  const isAdminRoute =
+    pathname.startsWith("/dashboard/admin") ||
+    pathname === "/dashboard/all-users" ||
+    pathname.startsWith("/dashboard/all-users/");
+
+  const role: DashboardRole = isAdminRoute
     ? "admin"
     : pathname.startsWith("/dashboard/volunteer")
       ? "volunteer"

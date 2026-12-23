@@ -39,7 +39,7 @@ const roleConfig: Record<
     title: "Admin Dashboard",
     links: [
       { label: "Dashboard", href: "/dashboard/admin", icon: LayoutDashboard },
-      { label: "All Users", href: "/dashboard/admin/all-users", icon: Users },
+      { label: "All Users", href: "/dashboard/all-users", icon: Users },
       {
         label: "All Blood Donation Requests",
         href: "/dashboard/admin/all-blood-donation-requests",

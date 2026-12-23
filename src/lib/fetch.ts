@@ -1,8 +1,10 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+// Common backend API link, e.g. http://localhost:5000 (from .env)
+export const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 /**
  * Fetch data from the Express backend using a GET request.
- * Usage: const donors = await getData("/donors");
+ * The "/api" prefix is added automatically.
+ * Usage: const data = await getData("/requests");
  */
 export async function getData<T = unknown>(
   endpoint: string,
@@ -13,13 +15,18 @@ export async function getData<T = unknown>(
   }
 
   try {
-    const response = await fetch(`${API_URL}${endpoint}`, {
+    const response = await fetch(`${API_URL}/api${endpoint}`, {
       method: "GET",
+      // Send the Better Auth session cookie to the Express backend
+      credentials: "include",
       ...options,
     });
 
     if (!response.ok) {
-      throw new Error(`Request failed with status ${response.status}`);
+      const errorBody = await response.json().catch(() => null);
+      throw new Error(
+        errorBody?.message || `Request failed with status ${response.status}`
+      );
     }
 
     return (await response.json()) as T;

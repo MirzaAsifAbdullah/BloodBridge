@@ -90,7 +90,7 @@ const CreateDonationRequestPage = () => {
     setLoading(true);
 
     try {
-      await postData("/api/requests", payload);
+      await postData("/requests", payload);
 
       toast.add({
         title: "Request created",
