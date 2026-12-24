@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   ClipboardList,
   Droplets,
+  HeartHandshake,
   LayoutDashboard,
   LogOut,
   PlusCircle,
@@ -49,6 +50,11 @@ const roleConfig: Record<
         href: "/dashboard/admin/all-blood-donation-requests",
         icon: Droplets,
       },
+      {
+        label: "Donate",
+        href: "/dashboard/admin/donate",
+        icon: HeartHandshake,
+      },
       { label: "Profile", href: "/dashboard/admin/profile", icon: UserRound },
     ],
   },
@@ -65,6 +71,11 @@ const roleConfig: Record<
         label: "Create Donation Request",
         href: "/dashboard/donor/create-donation-request",
         icon: PlusCircle,
+      },
+      {
+        label: "Donate",
+        href: "/dashboard/donor/donate",
+        icon: HeartHandshake,
       },
       { label: "Profile", href: "/dashboard/donor/profile", icon: UserRound },
     ],
@@ -86,6 +97,11 @@ const roleConfig: Record<
         label: "Create Donation Request",
         href: "/dashboard/volunteer/create-donation-request",
         icon: PlusCircle,
+      },
+      {
+        label: "Donate",
+        href: "/dashboard/volunteer/donate",
+        icon: HeartHandshake,
       },
       { label: "Profile", href: "/dashboard/volunteer/profile", icon: UserRound },
     ],
