@@ -1,7 +1,7 @@
-import OverviewWelcome from "@/components/dashboard/OverviewWelcome";
+import VolunteerDashboardOverview from "@/components/dashboard/VolunteerDashboardOverview";
 
 const VolunteerDashboardPage = () => {
-  return <OverviewWelcome role="volunteer" />;
+  return <VolunteerDashboardOverview />;
 };
 
 export default VolunteerDashboardPage;
