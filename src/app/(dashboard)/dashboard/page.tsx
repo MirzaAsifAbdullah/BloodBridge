@@ -14,7 +14,8 @@ const DashboardPage = () => {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
-  const role = (user as { role?: string } | undefined)?.role || "donor";
+  const rawRole = (user as { role?: string } | undefined)?.role;
+  const role = String(rawRole || "donor").trim().toLowerCase();
 
   useEffect(() => {
     if (isPending) return;

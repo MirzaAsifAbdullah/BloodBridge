@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
-import { usePathname } from "next/navigation";
+import React, { useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
 import DashboardSidebar, {
   type DashboardRole,
 } from "@/components/dashboard/DashboardSidebar";
@@ -18,16 +19,69 @@ const roleTitles: Record<DashboardRole, string> = {
   volunteer: "Volunteer Dashboard",
 };
 
+const roleHomeRoutes: Record<DashboardRole, string> = {
+  admin: "/dashboard/admin",
+  donor: "/dashboard/donor",
+  volunteer: "/dashboard/volunteer",
+};
+
+const getRequiredRole = (pathname: string): DashboardRole | null => {
+  if (pathname.startsWith("/dashboard/admin")) return "admin";
+  if (pathname.startsWith("/dashboard/volunteer")) return "volunteer";
+  if (pathname.startsWith("/dashboard/donor")) return "donor";
+  return null;
+};
+
+const normalizeRole = (role: unknown): DashboardRole | null => {
+  const value = String(role || "").trim().toLowerCase();
+  if (value === "admin" || value === "volunteer" || value === "donor") {
+    return value;
+  }
+  return null;
+};
+
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
+  const router = useRouter();
+  const { data: session, isPending } = authClient.useSession();
 
-  const isAdminRoute = pathname.startsWith("/dashboard/admin");
+  const user = session?.user;
+  const actualRole = normalizeRole(
+    (user as { role?: string } | undefined)?.role
+  );
+  const requiredRole = getRequiredRole(pathname);
 
-  const role: DashboardRole = isAdminRoute
-    ? "admin"
-    : pathname.startsWith("/dashboard/volunteer")
-      ? "volunteer"
-      : "donor";
+  useEffect(() => {
+    if (isPending) return;
+
+    if (!user) {
+      router.replace("/sign-in");
+      return;
+    }
+
+    // Role-specific dashboards are only for that role.
+    if (requiredRole && actualRole !== requiredRole) {
+      router.replace(actualRole ? roleHomeRoutes[actualRole] : "/dashboard");
+    }
+  }, [isPending, user, actualRole, requiredRole, router]);
+
+  if (isPending || !user) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+        <p className="text-sm text-gray-500">Checking your access...</p>
+      </div>
+    );
+  }
+
+  if (requiredRole && actualRole !== requiredRole) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+        <p className="text-sm text-gray-500">Redirecting to your dashboard...</p>
+      </div>
+    );
+  }
+
+  const role = requiredRole ?? actualRole ?? "donor";
 
   return (
     <TooltipProvider>

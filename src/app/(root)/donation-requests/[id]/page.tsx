@@ -89,7 +89,10 @@ const DonationRequestDetailsContent = () => {
     const loadRequest = async () => {
       try {
         const data = await getData<RequestResponse>(
-          `/requests/${encodeURIComponent(id)}`
+          `/requests/${encodeURIComponent(id)}`,
+          // Only request a token for signed-in users. Logged-out visitors can
+          // still fetch public pending requests without touching the token endpoint.
+          { auth: !!userId }
         );
         if (!active) return;
 

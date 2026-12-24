@@ -56,11 +56,8 @@ const CreateDonationRequestForm = () => {
       }
     }
 
+    // Requester ID, name, and email are derived from the JWT on the server.
     const payload = {
-      // Temporary: sent from the Better Auth session until JWT middleware is added
-      requesterId: user.id || "",
-      requesterName: user.name || "",
-      requesterEmail: user.email || "",
       recipientName: String(values.recipientName ?? "").trim(),
       mobileNumber: String(values.mobileNumber ?? "").trim(),
       recipientDistrict: String(values.recipientDistrict ?? "").trim(),

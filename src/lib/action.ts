@@ -1,37 +1,23 @@
-import { API_URL } from "./fetch";
+import { apiRequest } from "./api";
 
 /**
  * Send a POST request with JSON data to the Express backend.
- * The "/api" prefix is added automatically.
+ * The "/api" prefix is added automatically and the JWT Bearer token is attached.
  * Usage: await postData("/requests", requestData);
  */
 export async function postData<T = unknown>(
   endpoint: string,
   data: unknown
 ): Promise<T> {
-  if (!API_URL) {
-    throw new Error("NEXT_PUBLIC_API_URL is not defined in .env");
-  }
-
   try {
-    const response = await fetch(`${API_URL}/api${endpoint}`, {
+    return await apiRequest<T>(endpoint, {
       method: "POST",
+      auth: true,
       headers: {
         "Content-Type": "application/json",
       },
-      // Send the Better Auth session cookie to the Express backend
-      credentials: "include",
       body: JSON.stringify(data),
     });
-
-    if (!response.ok) {
-      const errorBody = await response.json().catch(() => null);
-      throw new Error(
-        errorBody?.message || `Request failed with status ${response.status}`
-      );
-    }
-
-    return (await response.json()) as T;
   } catch (error) {
     console.error(`POST ${endpoint} failed:`, error);
     throw error;
@@ -40,29 +26,15 @@ export async function postData<T = unknown>(
 
 /**
  * Send a DELETE request to the Express backend.
- * The "/api" prefix is added automatically.
+ * The "/api" prefix is added automatically and the JWT Bearer token is attached.
  * Usage: await deleteData("/requests/123");
  */
 export async function deleteData<T = unknown>(endpoint: string): Promise<T> {
-  if (!API_URL) {
-    throw new Error("NEXT_PUBLIC_API_URL is not defined in .env");
-  }
-
   try {
-    const response = await fetch(`${API_URL}/api${endpoint}`, {
+    return await apiRequest<T>(endpoint, {
       method: "DELETE",
-      // Send the Better Auth session cookie to the Express backend
-      credentials: "include",
+      auth: true,
     });
-
-    if (!response.ok) {
-      const errorBody = await response.json().catch(() => null);
-      throw new Error(
-        errorBody?.message || `Request failed with status ${response.status}`
-      );
-    }
-
-    return (await response.json()) as T;
   } catch (error) {
     console.error(`DELETE ${endpoint} failed:`, error);
     throw error;
@@ -71,36 +43,22 @@ export async function deleteData<T = unknown>(endpoint: string): Promise<T> {
 
 /**
  * Send a PATCH request with JSON data to the Express backend.
- * The "/api" prefix is added automatically.
+ * The "/api" prefix is added automatically and the JWT Bearer token is attached.
  * Usage: await patchData("/users/123/status", { status: "blocked" });
  */
 export async function patchData<T = unknown>(
   endpoint: string,
   data: unknown
 ): Promise<T> {
-  if (!API_URL) {
-    throw new Error("NEXT_PUBLIC_API_URL is not defined in .env");
-  }
-
   try {
-    const response = await fetch(`${API_URL}/api${endpoint}`, {
+    return await apiRequest<T>(endpoint, {
       method: "PATCH",
+      auth: true,
       headers: {
         "Content-Type": "application/json",
       },
-      // Send the Better Auth session cookie to the Express backend
-      credentials: "include",
       body: JSON.stringify(data),
     });
-
-    if (!response.ok) {
-      const errorBody = await response.json().catch(() => null);
-      throw new Error(
-        errorBody?.message || `Request failed with status ${response.status}`
-      );
-    }
-
-    return (await response.json()) as T;
   } catch (error) {
     console.error(`PATCH ${endpoint} failed:`, error);
     throw error;

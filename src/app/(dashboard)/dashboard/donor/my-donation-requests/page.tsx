@@ -133,7 +133,8 @@ const MyDonationRequestsPage = () => {
 
       try {
         const data = await getData<MyRequestsResponse>(
-          `/requests/my?status=${statusFilter}&page=${page}&limit=${PAGE_SIZE}`
+          `/requests/my?status=${statusFilter}&page=${page}&limit=${PAGE_SIZE}`,
+          { auth: true }
         );
 
         if (!active) return;

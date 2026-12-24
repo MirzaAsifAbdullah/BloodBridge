@@ -134,7 +134,8 @@ const AdminAllUsersPage = () => {
 
       try {
         const data = await getData<UsersResponse>(
-          `/users?status=${statusFilter}&page=${page}&limit=${PAGE_SIZE}`
+          `/users?status=${statusFilter}&page=${page}&limit=${PAGE_SIZE}`,
+          { auth: true }
         );
 
         if (!active) return;

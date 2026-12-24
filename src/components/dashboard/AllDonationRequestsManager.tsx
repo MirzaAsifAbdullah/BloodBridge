@@ -130,7 +130,8 @@ const AllDonationRequestsManager = ({
 
       try {
         const data = await getData<AllRequestsResponse>(
-          `/requests/all?status=${statusFilter}&page=${page}&limit=${PAGE_SIZE}`
+          `/requests/all?status=${statusFilter}&page=${page}&limit=${PAGE_SIZE}`,
+          { auth: true }
         );
 
         if (!active) return;

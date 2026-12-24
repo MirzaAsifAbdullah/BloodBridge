@@ -71,7 +71,8 @@ const RecentDonationRequests = () => {
 
       try {
         const data = await getData<RecentRequestsResponse>(
-          `/requests/my?status=all&page=1&limit=${RECENT_LIMIT}`
+          `/requests/my?status=all&page=1&limit=${RECENT_LIMIT}`,
+          { auth: true }
         );
 
         if (!active) return;
