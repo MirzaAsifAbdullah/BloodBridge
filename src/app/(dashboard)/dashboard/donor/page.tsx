@@ -1,13 +1,7 @@
-import OverviewWelcome from "@/components/dashboard/OverviewWelcome";
-import RecentDonationRequests from "@/components/dashboard/RecentDonationRequests";
+import DonorDashboardOverview from "@/components/dashboard/DonorDashboardOverview";
 
 const DonorDashboardPage = () => {
-  return (
-    <div className="space-y-6">
-      <OverviewWelcome role="donor" />
-      <RecentDonationRequests />
-    </div>
-  );
+  return <DonorDashboardOverview />;
 };
 
 export default DonorDashboardPage;
