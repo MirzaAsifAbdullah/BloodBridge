@@ -7,6 +7,7 @@ import {
   CalendarDays,
   CircleCheck,
   Clock,
+  Eye,
   Hospital,
   Inbox,
   Loader2,
@@ -32,6 +33,7 @@ import {
 import DonationRequestFields, {
   requiredRequestFields,
 } from "@/components/dashboard/DonationRequestFields";
+import DonationRequestDetailsDialog from "@/components/dashboard/DonationRequestDetailsDialog";
 import DonationStatusBadge from "@/components/dashboard/DonationStatusBadge";
 import TablePagination from "@/components/dashboard/TablePagination";
 import {
@@ -113,6 +115,7 @@ const MyDonationRequestsPage = () => {
   const [reloadKey, setReloadKey] = useState(0);
 
   const [actionLoading, setActionLoading] = useState(false);
+  const [viewRequest, setViewRequest] = useState<DonationRequest | null>(null);
   const [editRequest, setEditRequest] = useState<DonationRequest | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<DonationRequest | null>(
     null
@@ -544,6 +547,17 @@ const MyDonationRequestsPage = () => {
                               </DropdownMenuTrigger>
 
                               <DropdownMenuContent align="end" className="w-52">
+                                <DropdownMenuItem
+                                  disabled={actionLoading}
+                                  onClick={() => setViewRequest(request)}
+                                  className="cursor-pointer gap-2 px-2 py-2"
+                                >
+                                  <Eye className="h-4 w-4" />
+                                  View Details
+                                </DropdownMenuItem>
+
+                                <DropdownMenuSeparator />
+
                                 <DropdownMenuGroup>
                                   <DropdownMenuLabel>
                                     Manage Request
@@ -618,6 +632,14 @@ const MyDonationRequestsPage = () => {
           )}
         </CardContent>
       </Card>
+
+      {/* View details dialog */}
+      <DonationRequestDetailsDialog
+        request={viewRequest}
+        onOpenChange={(open) => {
+          if (!open) setViewRequest(null);
+        }}
+      />
 
       {/* Edit request dialog */}
       <Dialog

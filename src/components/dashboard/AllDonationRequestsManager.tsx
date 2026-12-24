@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   AlertCircle,
   CalendarDays,
@@ -32,6 +31,7 @@ import {
   type DonationRequest,
   type DonationRequestStatus,
 } from "@/lib/donation";
+import DonationRequestDetailsDialog from "@/components/dashboard/DonationRequestDetailsDialog";
 import DonationStatusBadge from "@/components/dashboard/DonationStatusBadge";
 import TablePagination from "@/components/dashboard/TablePagination";
 import { Badge } from "@/components/ui/badge";
@@ -101,7 +101,6 @@ const roleLabels: Record<AllDonationRequestsManagerProps["role"], string> = {
 const AllDonationRequestsManager = ({
   role,
 }: AllDonationRequestsManagerProps) => {
-  const router = useRouter();
   const { data: session, isPending: sessionPending } = authClient.useSession();
   const currentUser = session?.user;
   const currentRole =
@@ -117,6 +116,7 @@ const AllDonationRequestsManager = ({
   const [error, setError] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
   const [actionLoading, setActionLoading] = useState(false);
+  const [viewRequest, setViewRequest] = useState<DonationRequest | null>(null);
 
   useEffect(() => {
     if (sessionPending) return;
@@ -505,6 +505,17 @@ const AllDonationRequestsManager = ({
                               </DropdownMenuTrigger>
 
                               <DropdownMenuContent align="end" className="w-52">
+                                <DropdownMenuItem
+                                  disabled={actionLoading}
+                                  onClick={() => setViewRequest(request)}
+                                  className="cursor-pointer gap-2 px-2 py-2"
+                                >
+                                  <Eye className="h-4 w-4" />
+                                  View Details
+                                </DropdownMenuItem>
+
+                                <DropdownMenuSeparator />
+
                                 <DropdownMenuGroup>
                                   <DropdownMenuLabel>
                                     Update Status
@@ -542,20 +553,6 @@ const AllDonationRequestsManager = ({
                                   }
                                 )}
 
-                                <DropdownMenuSeparator />
-
-                                <DropdownMenuItem
-                                  disabled={actionLoading}
-                                  onClick={() =>
-                                    router.push(
-                                      `/donation-requests/${request._id}`
-                                    )
-                                  }
-                                  className="cursor-pointer gap-2 px-2 py-2"
-                                >
-                                  <Eye className="h-4 w-4" />
-                                  View Details
-                                </DropdownMenuItem>
                               </DropdownMenuContent>
                             </DropdownMenu>
                           </TableCell>
@@ -579,6 +576,14 @@ const AllDonationRequestsManager = ({
           )}
         </CardContent>
       </Card>
+
+      {/* View details dialog */}
+      <DonationRequestDetailsDialog
+        request={viewRequest}
+        onOpenChange={(open) => {
+          if (!open) setViewRequest(null);
+        }}
+      />
     </div>
   );
 };
