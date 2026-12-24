@@ -35,6 +35,7 @@ import DonationRequestFields, {
 } from "@/components/dashboard/DonationRequestFields";
 import DonationRequestDetailsDialog from "@/components/dashboard/DonationRequestDetailsDialog";
 import DonationStatusBadge from "@/components/dashboard/DonationStatusBadge";
+import DonorInfoCell from "@/components/dashboard/DonorInfoCell";
 import TablePagination from "@/components/dashboard/TablePagination";
 import {
   AlertDialog,
@@ -174,6 +175,19 @@ const MyDonationRequestsPage = () => {
     setLoading(true);
     setError("");
     setReloadKey((key) => key + 1);
+  };
+
+  const isRequestOwner = (request: DonationRequest) => {
+    const ownerById =
+      !!request.requesterId &&
+      !!currentUser?.id &&
+      request.requesterId === currentUser.id;
+    const ownerByEmail =
+      !!request.requesterEmail &&
+      !!currentUser?.email &&
+      request.requesterEmail.toLowerCase() === currentUser.email.toLowerCase();
+
+    return ownerById || ownerByEmail;
   };
 
   const handleStatusFilterChange = (nextStatus: DonationRequestStatus) => {
@@ -347,7 +361,7 @@ const MyDonationRequestsPage = () => {
             My Donation Requests
           </h1>
           <p className="mt-1 text-sm text-gray-600">
-            Track all the blood donation requests you have created.
+            Track the blood donation requests you have created or accepted.
           </p>
         </div>
         <Button
@@ -455,6 +469,7 @@ const MyDonationRequestsPage = () => {
                       <TableHead>Location</TableHead>
                       <TableHead>Hospital</TableHead>
                       <TableHead>Date &amp; Time</TableHead>
+                      <TableHead>Donor Info</TableHead>
                       <TableHead>Status</TableHead>
                       <TableHead className="px-4 text-right">
                         Actions
@@ -465,6 +480,7 @@ const MyDonationRequestsPage = () => {
                   <TableBody>
                     {requests.map((request) => {
                       const status = request.status;
+                      const owner = isRequestOwner(request);
 
                       return (
                         <TableRow
@@ -533,6 +549,10 @@ const MyDonationRequestsPage = () => {
                           </TableCell>
 
                           <TableCell>
+                            <DonorInfoCell donorInfo={request.donorInfo} />
+                          </TableCell>
+
+                          <TableCell>
                             <DonationStatusBadge status={status} />
                           </TableCell>
 
@@ -589,26 +609,30 @@ const MyDonationRequestsPage = () => {
                                   Cancel Request
                                 </DropdownMenuItem>
 
-                                <DropdownMenuSeparator />
+                                {owner && (
+                                  <>
+                                    <DropdownMenuSeparator />
 
-                                <DropdownMenuItem
-                                  disabled={actionLoading}
-                                  onClick={() => setEditRequest(request)}
-                                  className="cursor-pointer gap-2 px-2 py-2"
-                                >
-                                  <Pencil className="h-4 w-4" />
-                                  Edit Request
-                                </DropdownMenuItem>
+                                    <DropdownMenuItem
+                                      disabled={actionLoading}
+                                      onClick={() => setEditRequest(request)}
+                                      className="cursor-pointer gap-2 px-2 py-2"
+                                    >
+                                      <Pencil className="h-4 w-4" />
+                                      Edit Request
+                                    </DropdownMenuItem>
 
-                                <DropdownMenuItem
-                                  variant="destructive"
-                                  disabled={actionLoading}
-                                  onClick={() => setDeleteTarget(request)}
-                                  className="cursor-pointer gap-2 px-2 py-2"
-                                >
-                                  <Trash2 className="h-4 w-4" />
-                                  Delete Request
-                                </DropdownMenuItem>
+                                    <DropdownMenuItem
+                                      variant="destructive"
+                                      disabled={actionLoading}
+                                      onClick={() => setDeleteTarget(request)}
+                                      className="cursor-pointer gap-2 px-2 py-2"
+                                    >
+                                      <Trash2 className="h-4 w-4" />
+                                      Delete Request
+                                    </DropdownMenuItem>
+                                  </>
+                                )}
                               </DropdownMenuContent>
                             </DropdownMenu>
                           </TableCell>

@@ -6,6 +6,7 @@ import {
   Droplets,
   FileText,
   Hospital,
+  Mail,
   MapPin,
   MessageSquare,
   Phone,
@@ -148,6 +149,31 @@ const DonationRequestDetailsDialog = ({
               label="Full Address"
               value={request.fullAddress}
             />
+
+            {request.donorInfo && (
+              <div className="rounded-xl border border-red-100 bg-red-50/50 p-4">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-red-700">
+                  Donor Info
+                </p>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <DetailItem
+                    icon={UserRound}
+                    label="Donor Name"
+                    value={request.donorInfo.donorName}
+                  />
+                  <DetailItem
+                    icon={Mail}
+                    label="Donor Email"
+                    value={request.donorInfo.donorEmail}
+                  />
+                  <DetailItem
+                    icon={Phone}
+                    label="Donor Phone Number"
+                    value={request.donorInfo.donorPhone}
+                  />
+                </div>
+              </div>
+            )}
 
             <div className="rounded-xl border border-gray-100 bg-white p-3">
               <div className="flex items-start gap-3">

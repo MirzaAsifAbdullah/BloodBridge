@@ -33,6 +33,13 @@ export const normalizeDonationStatus = (
   return "pending";
 };
 
+export type DonorInfo = {
+  donorId: string;
+  donorName: string;
+  donorEmail: string;
+  donorPhone: string;
+};
+
 export type DonationRequest = {
   _id: string;
   recipientName: string;
@@ -45,9 +52,12 @@ export type DonationRequest = {
   donationDate: string;
   donationTime: string;
   requestMessage?: string;
+  requesterId?: string;
   requesterName: string;
   requesterEmail?: string;
   status: DonationRequestStatus;
+  donorInfo?: DonorInfo;
+  acceptedAt?: string;
   createdAt?: string;
 };
 

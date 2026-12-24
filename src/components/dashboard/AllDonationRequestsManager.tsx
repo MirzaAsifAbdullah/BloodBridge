@@ -33,6 +33,7 @@ import {
 } from "@/lib/donation";
 import DonationRequestDetailsDialog from "@/components/dashboard/DonationRequestDetailsDialog";
 import DonationStatusBadge from "@/components/dashboard/DonationStatusBadge";
+import DonorInfoCell from "@/components/dashboard/DonorInfoCell";
 import TablePagination from "@/components/dashboard/TablePagination";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -394,6 +395,7 @@ const AllDonationRequestsManager = ({
                       <TableHead>Hospital</TableHead>
                       <TableHead>Date &amp; Time</TableHead>
                       <TableHead>Requester</TableHead>
+                      <TableHead>Donor Info</TableHead>
                       <TableHead>Status</TableHead>
                       <TableHead className="px-4 text-right">
                         Actions
@@ -488,6 +490,10 @@ const AllDonationRequestsManager = ({
                                 </p>
                               ) : null}
                             </div>
+                          </TableCell>
+
+                          <TableCell>
+                            <DonorInfoCell donorInfo={request.donorInfo} />
                           </TableCell>
 
                           <TableCell>

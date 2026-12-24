@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
         destination: "/dashboard/admin/all-users",
         permanent: false,
       },
+      {
+        source: "/donation-request/:id",
+        destination: "/donation-requests/:id",
+        permanent: false,
+      },
     ];
   },
   turbopack: {

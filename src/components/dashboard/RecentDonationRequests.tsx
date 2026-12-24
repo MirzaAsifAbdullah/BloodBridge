@@ -21,6 +21,7 @@ import {
   type DonationRequest,
 } from "@/lib/donation";
 import DonationStatusBadge from "@/components/dashboard/DonationStatusBadge";
+import DonorInfoCell from "@/components/dashboard/DonorInfoCell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -233,6 +234,7 @@ const RecentDonationRequests = () => {
                   <TableHead>Location</TableHead>
                   <TableHead>Hospital</TableHead>
                   <TableHead>Date &amp; Time</TableHead>
+                  <TableHead>Donor Info</TableHead>
                   <TableHead>Status</TableHead>
                 </TableRow>
               </TableHeader>
@@ -299,6 +301,10 @@ const RecentDonationRequests = () => {
                           </p>
                         </div>
                       </div>
+                    </TableCell>
+
+                    <TableCell>
+                      <DonorInfoCell donorInfo={request.donorInfo} />
                     </TableCell>
 
                     <TableCell>
