@@ -7,7 +7,6 @@ import {
 } from "lucide-react";
 import CustomButton from "./CustomButton";
 
-// Static sample statistics (no real data yet)
 const stats = [
   { value: "2,500+", label: "Registered Donors" },
   { value: "8,400+", label: "Lives Impacted" },
@@ -53,7 +52,6 @@ const FeaturedSection = () => {
   return (
     <section className="bg-gray-50 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4">
-        {/* Statistics */}
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {stats.map((stat) => (
             <div
@@ -73,7 +71,6 @@ const FeaturedSection = () => {
           Sample statistics shown for demonstration.
         </p>
 
-        {/* Why Donate Blood */}
         <div className="mt-16 text-center">
           <h2 className="text-3xl font-bold tracking-tight text-gray-900">
             Why Donate Blood?
@@ -106,7 +103,6 @@ const FeaturedSection = () => {
           })}
         </div>
 
-        {/* Benefits of Becoming a Donor */}
         <div className="mt-16 grid grid-cols-1 items-center gap-8 rounded-3xl border border-red-100 bg-white p-8 shadow-sm lg:grid-cols-2 lg:p-12">
           <div>
             <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
@@ -137,7 +133,6 @@ const FeaturedSection = () => {
           </ul>
         </div>
 
-        {/* Call To Action */}
         <div className="mt-16 overflow-hidden rounded-3xl bg-gradient-to-r from-red-700 via-red-600 to-red-500 px-6 py-12 text-center shadow-lg shadow-red-200 sm:px-12">
           <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
             Ready to Save a Life?

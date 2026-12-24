@@ -5,7 +5,6 @@ import CustomButton from "./CustomButton";
 const Banner = () => {
   return (
     <section className="relative flex min-h-[520px] items-center overflow-hidden bg-white lg:min-h-[560px]">
-      {/* Background Image */}
       <Image
         src="/Designer (2).png"
         alt="Blood donation banner"
@@ -15,10 +14,8 @@ const Banner = () => {
         className="object-cover object-right"
       />
 
-      {/* Soft white overlay so the text on the left stays readable */}
       <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/20 md:via-white/80 md:to-transparent" />
 
-      {/* Banner Content */}
       <div className="relative mx-auto w-full max-w-6xl px-4 py-20">
         <div className="max-w-xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-medium text-red-700">

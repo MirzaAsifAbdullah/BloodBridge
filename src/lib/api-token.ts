@@ -7,8 +7,6 @@ type CachedToken = {
 
 const REFRESH_BUFFER_MS = 30_000;
 
-// Kept in memory only. The token can always be requested again from Better Auth
-// while the user has a valid session, so localStorage is not needed.
 let cachedToken: CachedToken | null = null;
 let refreshPromise: Promise<string | null> | null = null;
 
@@ -59,7 +57,6 @@ export const clearJwtToken = () => {
   cachedToken = null;
 };
 
-// Returns a valid Better Auth JWT, or null when the user is not signed in.
 export const getJwtToken = async (
   forceRefresh = false
 ): Promise<string | null> => {

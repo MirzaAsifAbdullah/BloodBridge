@@ -5,7 +5,6 @@ type DonorInfoCellProps = {
   donorInfo?: DonorInfo;
 };
 
-// Compact donor information shown inside dashboard table cells.
 const DonorInfoCell = ({ donorInfo }: DonorInfoCellProps) => {
   if (!donorInfo) {
     return <span className="text-xs text-gray-400">Not assigned</span>;

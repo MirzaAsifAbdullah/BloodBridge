@@ -9,7 +9,6 @@ export async function getData<T = unknown>(
   options?: GetDataOptions
 ): Promise<T> {
   try {
-    // Public GETs do not send a token unless the caller passes auth: true.
     return await apiRequest<T>(endpoint, {
       ...options,
       method: "GET",

@@ -47,7 +47,6 @@ type RequestsResponse = {
 const ALL_OPTION = "all";
 const PAGE_LIMIT = 50;
 
-// Fetch every page of pending requests so the public page can show and filter all of them.
 const fetchAllPendingRequests = async () => {
   const firstPage = await getData<RequestsResponse>(
     `/requests?page=1&limit=${PAGE_LIMIT}`
@@ -144,7 +143,6 @@ const FindDonorPage = () => {
 
   return (
     <section className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
-      {/* Page heading */}
       <div className="mb-8 rounded-2xl bg-gradient-to-r from-red-700 via-red-600 to-red-500 px-6 py-8 text-white shadow-lg shadow-red-200 sm:px-8">
         <div className="flex items-start gap-4">
           <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/15 sm:flex">
@@ -162,7 +160,6 @@ const FindDonorPage = () => {
         </div>
       </div>
 
-      {/* Filters */}
       <Card className="mb-8 rounded-2xl border-red-100 shadow-sm">
         <CardHeader className="border-b border-gray-100">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -231,7 +228,6 @@ const FindDonorPage = () => {
         </CardContent>
       </Card>
 
-      {/* Loading state */}
       {loading && (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3, 4, 5, 6].map((item) => (
@@ -243,7 +239,6 @@ const FindDonorPage = () => {
         </div>
       )}
 
-      {/* Error state */}
       {!loading && error && (
         <div className="mx-auto max-w-md rounded-2xl border border-red-100 bg-white p-8 text-center shadow-sm">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
@@ -264,7 +259,6 @@ const FindDonorPage = () => {
         </div>
       )}
 
-      {/* Empty state */}
       {!loading && !error && filteredRequests.length === 0 && (
         <div className="mx-auto max-w-md rounded-2xl border border-red-100 bg-white p-8 text-center shadow-sm">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
@@ -294,7 +288,6 @@ const FindDonorPage = () => {
         </div>
       )}
 
-      {/* Donation requests grid */}
       {!loading && !error && filteredRequests.length > 0 && (
         <div className="space-y-5">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">

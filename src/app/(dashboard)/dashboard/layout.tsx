@@ -59,7 +59,6 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
       return;
     }
 
-    // Role-specific dashboards are only for that role.
     if (requiredRole && actualRole !== requiredRole) {
       router.replace(actualRole ? roleHomeRoutes[actualRole] : "/dashboard");
     }

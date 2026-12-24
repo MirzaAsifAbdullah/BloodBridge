@@ -7,6 +7,7 @@ import {
   ClipboardList,
   Droplets,
   HeartHandshake,
+  History,
   LayoutDashboard,
   LogOut,
   PlusCircle,
@@ -55,6 +56,11 @@ const roleConfig: Record<
         href: "/dashboard/admin/donate",
         icon: HeartHandshake,
       },
+      {
+        label: "Donation History",
+        href: "/dashboard/admin/donations",
+        icon: History,
+      },
       { label: "Profile", href: "/dashboard/admin/profile", icon: UserRound },
     ],
   },
@@ -76,6 +82,11 @@ const roleConfig: Record<
         label: "Donate",
         href: "/dashboard/donor/donate",
         icon: HeartHandshake,
+      },
+      {
+        label: "Donation History",
+        href: "/dashboard/donor/donations",
+        icon: History,
       },
       { label: "Profile", href: "/dashboard/donor/profile", icon: UserRound },
     ],
@@ -103,6 +114,11 @@ const roleConfig: Record<
         href: "/dashboard/volunteer/donate",
         icon: HeartHandshake,
       },
+      {
+        label: "Donation History",
+        href: "/dashboard/volunteer/donations",
+        icon: History,
+      },
       { label: "Profile", href: "/dashboard/volunteer/profile", icon: UserRound },
     ],
   },
@@ -124,7 +140,6 @@ const DashboardSidebar = ({ role }: { role: DashboardRole }) => {
 
   return (
     <Sidebar collapsible="icon" className="border-r border-red-100">
-      {/* Logo + Dashboard Title */}
       <SidebarHeader className="border-b border-red-100">
         <SidebarMenu>
           <SidebarMenuItem>
@@ -151,7 +166,6 @@ const DashboardSidebar = ({ role }: { role: DashboardRole }) => {
         </SidebarMenu>
       </SidebarHeader>
 
-      {/* Navigation */}
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>Menu</SidebarGroupLabel>
@@ -178,7 +192,6 @@ const DashboardSidebar = ({ role }: { role: DashboardRole }) => {
         </SidebarGroup>
       </SidebarContent>
 
-      {/* User Profile + Logout */}
       <SidebarFooter className="border-t border-red-100">
         <SidebarMenu>
           <SidebarMenuItem>

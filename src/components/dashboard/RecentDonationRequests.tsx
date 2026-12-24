@@ -164,7 +164,6 @@ const RecentDonationRequests = () => {
       </CardHeader>
 
       <CardContent className="pt-0">
-        {/* Loading state */}
         {loading && (
           <div className="space-y-3 py-2">
             {[1, 2, 3].map((item) => (
@@ -176,7 +175,6 @@ const RecentDonationRequests = () => {
           </div>
         )}
 
-        {/* Error state */}
         {!loading && error && (
           <div className="flex flex-col items-center justify-center gap-3 py-10 text-center">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
@@ -200,7 +198,6 @@ const RecentDonationRequests = () => {
           </div>
         )}
 
-        {/* Empty state */}
         {!loading && !error && requests.length === 0 && (
           <div className="flex flex-col items-center justify-center gap-3 py-10 text-center">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
@@ -224,7 +221,6 @@ const RecentDonationRequests = () => {
           </div>
         )}
 
-        {/* Recent requests table */}
         {!loading && !error && requests.length > 0 && (
           <div className="overflow-x-auto rounded-xl border border-gray-100">
             <Table>

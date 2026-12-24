@@ -140,7 +140,6 @@ const AdminAllUsersPage = () => {
 
         if (!active) return;
 
-        // If the current page became empty after an action, go back to the last page.
         if (data.totalPages > 0 && page > data.totalPages) {
           setPage(data.totalPages);
           return;
@@ -316,7 +315,6 @@ const AdminAllUsersPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* Page heading */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-gray-900">All Users</h1>
@@ -369,7 +367,6 @@ const AdminAllUsersPage = () => {
         </CardHeader>
 
         <CardContent className="pt-0">
-          {/* Loading state */}
           {loading && (
             <div className="space-y-3 py-2">
               {[1, 2, 3, 4, 5].map((item) => (
@@ -381,7 +378,6 @@ const AdminAllUsersPage = () => {
             </div>
           )}
 
-          {/* Error state */}
           {!loading && error && (
             <div className="mx-auto max-w-md rounded-2xl border border-red-100 bg-white p-8 text-center shadow-sm">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
@@ -402,7 +398,6 @@ const AdminAllUsersPage = () => {
             </div>
           )}
 
-          {/* Empty state */}
           {!loading && !error && users.length === 0 && (
             <div className="mx-auto max-w-md rounded-2xl border border-red-100 bg-white p-8 text-center shadow-sm">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
@@ -419,7 +414,6 @@ const AdminAllUsersPage = () => {
             </div>
           )}
 
-          {/* Users table */}
           {!loading && !error && users.length > 0 && (
             <div className="space-y-4">
               <div className="overflow-hidden rounded-xl border border-gray-100">
@@ -640,7 +634,6 @@ const AdminAllUsersPage = () => {
         </CardContent>
       </Card>
 
-      {/* Confirmation dialog */}
       <AlertDialog
         open={pendingAction !== null}
         onOpenChange={(open) => {

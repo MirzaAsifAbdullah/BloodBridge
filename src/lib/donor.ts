@@ -21,8 +21,6 @@ export const DIVISIONS = [
   "Mymensingh",
 ] as const;
 
-// Districts grouped by division, used to work out a donor's division when
-// older donor profiles only have a district saved.
 const DISTRICT_DIVISIONS: Record<string, string[]> = {
   Dhaka: [
     "Dhaka",

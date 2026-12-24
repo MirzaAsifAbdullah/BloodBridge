@@ -13,7 +13,6 @@ export class ApiError extends Error {
 }
 
 export type ApiRequestOptions = RequestInit & {
-  /** Attach the Better Auth JWT and retry once on an expired/invalid token. */
   auth?: boolean;
 };
 
@@ -24,10 +23,6 @@ const getErrorMessage = async (response: Response) => {
   );
 };
 
-/**
- * Shared fetch wrapper for the Express API.
- * Public requests send no JWT; protected requests send "Authorization: Bearer".
- */
 export async function apiRequest<T = unknown>(
   endpoint: string,
   options: ApiRequestOptions = {}
@@ -49,7 +44,6 @@ export async function apiRequest<T = unknown>(
     const response = await fetch(`${API_URL}/api${endpoint}`, {
       ...requestInit,
       headers,
-      // Express authenticates with the JWT, not cookies.
       credentials: "omit",
     });
 
@@ -59,8 +53,6 @@ export async function apiRequest<T = unknown>(
   const firstAttempt = await send(false);
   let response = firstAttempt.response;
 
-  // A 401 with a token may mean it expired or was rotated. Refresh once and
-  // retry. Do not retry 403 responses because those are permission failures.
   if (response.status === 401 && auth && firstAttempt.tokenAttached) {
     clearJwtToken();
     response = (await send(true)).response;

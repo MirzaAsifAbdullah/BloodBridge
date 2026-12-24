@@ -90,8 +90,6 @@ const DonationRequestDetailsContent = () => {
       try {
         const data = await getData<RequestResponse>(
           `/requests/${encodeURIComponent(id)}`,
-          // Only request a token for signed-in users. Logged-out visitors can
-          // still fetch public pending requests without touching the token endpoint.
           { auth: !!userId }
         );
         if (!active) return;
@@ -216,12 +214,10 @@ const DonationRequestDetailsContent = () => {
         Back to Donation Requests
       </Link>
 
-      {/* Loading state */}
       {(sessionPending || loading) && (
         <div className="h-96 animate-pulse rounded-2xl border border-red-100 bg-white shadow-sm" />
       )}
 
-      {/* Login required for private requests */}
       {!sessionPending &&
         !loading &&
         !user &&
@@ -245,7 +241,6 @@ const DonationRequestDetailsContent = () => {
           </div>
         )}
 
-      {/* Error / not authorized state */}
       {!sessionPending &&
         !loading &&
         error &&
@@ -269,7 +264,6 @@ const DonationRequestDetailsContent = () => {
           </div>
         )}
 
-      {/* Request details */}
       {!sessionPending && !loading && !error && request && (
         <Card className="overflow-hidden rounded-2xl border-red-100 shadow-sm">
           <div className="bg-gradient-to-r from-red-700 via-red-600 to-red-500 px-6 py-7 text-white sm:px-8">
@@ -303,7 +297,6 @@ const DonationRequestDetailsContent = () => {
           </div>
 
           <CardContent className="space-y-8 p-6 sm:p-8">
-            {/* Success message after accepting */}
             {acceptedMessage && (
               <div className="flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-800">
                 <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-green-600" />
@@ -311,7 +304,6 @@ const DonationRequestDetailsContent = () => {
               </div>
             )}
 
-            {/* I Can Donate action */}
             {isPending && !hasDonorInfo && (
               <div className="rounded-xl border border-red-100 bg-red-50/60 p-5">
                 {!user && (
@@ -368,7 +360,6 @@ const DonationRequestDetailsContent = () => {
               </div>
             )}
 
-            {/* Recipient details */}
             <div>
               <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-red-700">
                 Recipient Details
@@ -436,7 +427,6 @@ const DonationRequestDetailsContent = () => {
               </div>
             </div>
 
-            {/* Donor information */}
             {request.donorInfo && (
               <div className="border-t border-gray-100 pt-6">
                 <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -485,7 +475,6 @@ const DonationRequestDetailsContent = () => {
               </div>
             )}
 
-            {/* Donation date & time */}
             <div className="border-t border-gray-100 pt-6">
               <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-red-700">
                 Donation Schedule
@@ -513,7 +502,6 @@ const DonationRequestDetailsContent = () => {
               </div>
             </div>
 
-            {/* Requester */}
             <div className="border-t border-gray-100 pt-6">
               <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-red-700">
                 Requester
@@ -541,7 +529,6 @@ const DonationRequestDetailsContent = () => {
               </div>
             </div>
 
-            {/* Optional message */}
             {request.requestMessage && (
               <div className="border-t border-gray-100 pt-6">
                 <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-red-700">
@@ -559,7 +546,6 @@ const DonationRequestDetailsContent = () => {
         </Card>
       )}
 
-      {/* I Can Donate dialog */}
       <Dialog open={donateDialogOpen} onOpenChange={handleDonateDialogChange}>
         <DialogContent className="sm:max-w-md">
           <form onSubmit={handleDonateSubmit} className="space-y-5">

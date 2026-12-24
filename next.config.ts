@@ -1,15 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
   experimental: {
-    // The dashboard layout is a client-side session/role guard, so it
-    // intentionally does not render children during prerender. That makes the
-    // default implicit instant-navigation validation report every dashboard
-    // page as a dropped segment. Only validate segments that opt in explicitly.
     instantInsights: {
       validationLevel: "manual-warning",
     },

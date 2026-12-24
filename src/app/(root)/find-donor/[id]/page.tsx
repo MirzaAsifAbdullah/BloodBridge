@@ -84,12 +84,10 @@ const DonorDetailsContent = () => {
         Back to Find Donor
       </Link>
 
-      {/* Loading state */}
       {loading && (
         <div className="h-96 animate-pulse rounded-2xl border border-red-100 bg-white shadow-sm" />
       )}
 
-      {/* Error / not found state */}
       {!loading && error && (
         <div className="mx-auto max-w-md rounded-2xl border border-red-100 bg-white p-8 text-center shadow-sm">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
@@ -110,7 +108,6 @@ const DonorDetailsContent = () => {
         </div>
       )}
 
-      {/* Donor details */}
       {!loading && !error && donor && (
         <Card className="overflow-hidden rounded-2xl border-red-100 shadow-sm">
           <div className="bg-gradient-to-r from-red-700 via-red-600 to-red-500 px-6 py-7 text-white sm:px-8">

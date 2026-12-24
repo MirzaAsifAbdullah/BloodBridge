@@ -21,7 +21,6 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-// Shared by both donor and volunteer dashboards.
 const CreateDonationRequestForm = () => {
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
@@ -43,7 +42,6 @@ const CreateDonationRequestForm = () => {
       return;
     }
 
-    // Check required fields before submitting
     for (const field of requiredRequestFields) {
       const value = String(values[field.key] ?? "").trim();
       if (!value) {
@@ -56,7 +54,6 @@ const CreateDonationRequestForm = () => {
       }
     }
 
-    // Requester ID, name, and email are derived from the JWT on the server.
     const payload = {
       recipientName: String(values.recipientName ?? "").trim(),
       mobileNumber: String(values.mobileNumber ?? "").trim(),
@@ -137,7 +134,6 @@ const CreateDonationRequestForm = () => {
 
       <CardContent className="pt-6">
         <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Requester info (from logged-in user, read-only) */}
           <div className="space-y-4">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-red-700">
               Requester Information
@@ -168,7 +164,6 @@ const CreateDonationRequestForm = () => {
             </div>
           </div>
 
-          {/* Recipient + medical details */}
           <div className="space-y-4 border-t border-gray-100 pt-6">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-red-700">
               Recipient Details

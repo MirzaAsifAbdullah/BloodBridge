@@ -14,7 +14,6 @@ const Footer = () => {
     <footer className="border-t border-red-100 bg-white">
       <div className="mx-auto max-w-6xl px-4 py-12">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
-          {/* Brand */}
           <div>
             <Link href="/" className="flex items-center gap-2.5">
               <Image
@@ -34,7 +33,6 @@ const Footer = () => {
               it.
             </p>
 
-            {/* Social Media Icons */}
             <div className="mt-5 flex items-center gap-3">
               <a
                 href="#"
@@ -75,7 +73,6 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Useful Links */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-900">
               Useful Links
@@ -94,7 +91,6 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Account */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-900">
               Account

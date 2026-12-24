@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { HeartHandshake } from "lucide-react";
+import { HeartHandshake, Loader2 } from "lucide-react";
+import { postData } from "@/lib/action";
 import { toast } from "@/components/ui/toast";
 import { inputClass } from "@/components/dashboard/DonationRequestFields";
 import { Button } from "@/components/ui/button";
@@ -21,6 +22,11 @@ const MAX_DONATION_BDT = 500000;
 const MESSAGE_MAX_LENGTH = 500;
 const AMOUNT_PATTERN = /^\d+(\.\d{1,2})?$/;
 
+type InitiateDonationResponse = {
+  gatewayUrl: string;
+  transactionId: string;
+};
+
 const formatBdt = (value: number) =>
   value.toLocaleString("en-US", { maximumFractionDigits: 2 });
 
@@ -28,6 +34,7 @@ const DonationForm = () => {
   const [amount, setAmount] = useState("");
   const [message, setMessage] = useState("");
   const [amountError, setAmountError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const validateAmount = (rawAmount: string): number | null => {
     const trimmed = rawAmount.trim();
@@ -67,18 +74,47 @@ const DonationForm = () => {
     return numericAmount;
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (submitting) return;
 
     const validAmount = validateAmount(amount);
     if (validAmount === null) return;
 
-    // Phase 1 is UI only. SSLCommerz checkout will be connected in Phase 2.
-    toast.add({
-      title: "Donation form is ready",
-      description: `Your ${formatBdt(validAmount)} BDT donation form is ready. SSLCommerz payment will be connected in Phase 2.`,
-      type: "info",
-    });
+    setSubmitting(true);
+
+    try {
+      const response = await postData<InitiateDonationResponse>(
+        "/donations/initiate",
+        {
+          amount: validAmount,
+          message: message.trim(),
+        }
+      );
+
+      if (!response?.gatewayUrl || !response?.transactionId) {
+        throw new Error("Payment gateway did not return a checkout URL.");
+      }
+
+      toast.add({
+        title: "Redirecting to SSLCommerz",
+        description: `Continue your ${formatBdt(validAmount)} BDT donation on the secure payment page.`,
+        type: "info",
+      });
+
+      window.location.assign(response.gatewayUrl);
+    } catch (error) {
+      setSubmitting(false);
+      toast.add({
+        title: "Could not start payment",
+        description:
+          error instanceof Error
+            ? error.message
+            : "Failed to start payment. Please try again.",
+        type: "error",
+      });
+    }
   };
 
   return (
@@ -116,6 +152,7 @@ const DonationForm = () => {
                   autoComplete="off"
                   placeholder="Enter amount"
                   value={amount}
+                  disabled={submitting}
                   onChange={(event) => {
                     setAmount(event.target.value);
                     if (amountError) setAmountError("");
@@ -160,6 +197,7 @@ const DonationForm = () => {
                 name="message"
                 rows={4}
                 maxLength={MESSAGE_MAX_LENGTH}
+                disabled={submitting}
                 placeholder="Write a message of support (optional)"
                 value={message}
                 onChange={(event) => setMessage(event.target.value)}
@@ -170,14 +208,20 @@ const DonationForm = () => {
 
           <div className="flex flex-col gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-gray-500">
-              Secure payment via SSLCommerz will be enabled in the next phase.
+              You will be redirected to SSLCommerz to complete the payment
+              securely.
             </p>
             <Button
               type="submit"
+              disabled={submitting}
               className="h-10 w-full bg-gradient-to-r from-red-600 to-red-500 px-6 text-sm font-semibold text-white shadow-sm shadow-red-200 hover:from-red-700 hover:to-red-600 sm:w-auto"
             >
-              <HeartHandshake className="h-4 w-4" />
-              Donate
+              {submitting ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <HeartHandshake className="h-4 w-4" />
+              )}
+              {submitting ? "Redirecting..." : "Donate"}
             </Button>
           </div>
         </form>

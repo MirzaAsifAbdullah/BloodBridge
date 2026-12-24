@@ -18,7 +18,6 @@ const getGreeting = (hour: number) => {
   return "Good evening";
 };
 
-// Read the time only on the client so prerendering never calls new Date()
 const subscribe = () => () => {};
 const getClientGreeting = () => getGreeting(new Date().getHours());
 const getServerGreeting = () => "Welcome";

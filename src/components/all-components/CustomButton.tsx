@@ -31,7 +31,6 @@ const CustomButton = ({
   disabled = false,
   onClick,
 }: CustomButtonProps) => {
-  // When a link is provided, style a Next.js Link with the shadcn button styles
   if (href) {
     return (
       <Link

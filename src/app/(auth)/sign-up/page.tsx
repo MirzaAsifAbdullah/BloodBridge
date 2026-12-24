@@ -16,16 +16,13 @@ export default function RegisterPage() {
     setError("");
 
     try {
-      // Get form data
       const formData = new FormData(e.currentTarget);
       const data = Object.fromEntries(formData.entries());
 
-      // Check password
       if (data.password !== data.confirmPassword) {
         throw new Error("Passwords do not match");
       }
 
-      // Create user
       const signUpData = {
         name: data.name as string,
         email: data.email as string,
@@ -50,7 +47,6 @@ export default function RegisterPage() {
         throw new Error(error.message);
       }
 
-      // Redirect after successful signup
       window.location.href = "/dashboard";
     } catch (err) {
       setError(
@@ -63,7 +59,6 @@ export default function RegisterPage() {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-red-50 via-white to-red-100 px-4 py-10">
-      {/* Soft decorative background shapes */}
       <div
         aria-hidden
         className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-red-200/50 blur-3xl"
@@ -74,7 +69,6 @@ export default function RegisterPage() {
       />
 
       <div className="relative w-full max-w-2xl rounded-2xl border border-red-100 bg-white/90 p-8 shadow-xl shadow-red-100/60 backdrop-blur-sm">
-        {/* Brand */}
         <div className="mb-6 flex flex-col items-center text-center">
           <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-red-500 to-red-700 text-white shadow-md shadow-red-200">
             <HeartPulse className="h-6 w-6" />
@@ -97,7 +91,6 @@ export default function RegisterPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {/* Name */}
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">
                 Name
@@ -111,7 +104,6 @@ export default function RegisterPage() {
               />
             </div>
 
-            {/* Email */}
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">
                 Email
@@ -125,7 +117,6 @@ export default function RegisterPage() {
               />
             </div>
 
-            {/* Avatar URL */}
             <div className="sm:col-span-2">
               <label className="mb-1.5 block text-sm font-medium text-gray-700">
                 Avatar URL
@@ -139,7 +130,6 @@ export default function RegisterPage() {
               />
             </div>
 
-            {/* Blood Group */}
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">
                 Blood Group
@@ -164,7 +154,6 @@ export default function RegisterPage() {
               </select>
             </div>
 
-            {/* district */}
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">
                 District
@@ -178,7 +167,6 @@ export default function RegisterPage() {
               />
             </div>
 
-            {/* Upazila */}
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">
                 Upazila
@@ -192,7 +180,6 @@ export default function RegisterPage() {
               />
             </div>
 
-            {/* Password */}
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">
                 Password
@@ -207,7 +194,6 @@ export default function RegisterPage() {
               />
             </div>
 
-            {/* Confirm Password */}
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">
                 Confirm Password
@@ -222,14 +208,12 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          {/* Error Message */}
           {error && (
             <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-600">
               {error}
             </p>
           )}
 
-          {/* Submit Button */}
           <button
             type="submit"
             disabled={loading}

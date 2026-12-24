@@ -1,10 +1,5 @@
 import { apiRequest } from "./api";
 
-/**
- * Send a POST request with JSON data to the Express backend.
- * The "/api" prefix is added automatically and the JWT Bearer token is attached.
- * Usage: await postData("/requests", requestData);
- */
 export async function postData<T = unknown>(
   endpoint: string,
   data: unknown
@@ -24,11 +19,6 @@ export async function postData<T = unknown>(
   }
 }
 
-/**
- * Send a DELETE request to the Express backend.
- * The "/api" prefix is added automatically and the JWT Bearer token is attached.
- * Usage: await deleteData("/requests/123");
- */
 export async function deleteData<T = unknown>(endpoint: string): Promise<T> {
   try {
     return await apiRequest<T>(endpoint, {
@@ -41,11 +31,6 @@ export async function deleteData<T = unknown>(endpoint: string): Promise<T> {
   }
 }
 
-/**
- * Send a PATCH request with JSON data to the Express backend.
- * The "/api" prefix is added automatically and the JWT Bearer token is attached.
- * Usage: await patchData("/users/123/status", { status: "blocked" });
- */
 export async function patchData<T = unknown>(
   endpoint: string,
   data: unknown

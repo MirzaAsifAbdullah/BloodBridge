@@ -55,7 +55,6 @@ const DetailItem = ({ icon: Icon, label, value }: DetailItemProps) => (
   </div>
 );
 
-// Read-only details modal shared across dashboard tables.
 const DonationRequestDetailsDialog = ({
   request,
   onOpenChange,

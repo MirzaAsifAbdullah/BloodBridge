@@ -56,8 +56,6 @@ const DonationRequestsPage = () => {
         );
         if (!active) return;
 
-        // If the current page no longer exists (e.g. requests were fulfilled),
-        // move back to the last available page.
         if (data.totalPages > 0 && page > data.totalPages) {
           setPage(data.totalPages);
           return;
@@ -105,7 +103,6 @@ const DonationRequestsPage = () => {
 
   return (
     <section className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
-      {/* Page heading */}
       <div className="mb-8 rounded-2xl bg-gradient-to-r from-red-700 via-red-600 to-red-500 px-6 py-8 text-white shadow-lg shadow-red-200 sm:px-8">
         <div className="flex items-start gap-4">
           <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/15 sm:flex">
@@ -122,7 +119,6 @@ const DonationRequestsPage = () => {
         </div>
       </div>
 
-      {/* Loading state */}
       {loading && (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((item) => (
@@ -134,7 +130,6 @@ const DonationRequestsPage = () => {
         </div>
       )}
 
-      {/* Error state */}
       {!loading && error && (
         <div className="mx-auto max-w-md rounded-2xl border border-red-100 bg-white p-8 text-center shadow-sm">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
@@ -155,7 +150,6 @@ const DonationRequestsPage = () => {
         </div>
       )}
 
-      {/* Empty state */}
       {!loading && !error && requests.length === 0 && (
         <div className="mx-auto max-w-md rounded-2xl border border-red-100 bg-white p-8 text-center shadow-sm">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
@@ -171,7 +165,6 @@ const DonationRequestsPage = () => {
         </div>
       )}
 
-      {/* Requests grid */}
       {!loading && !error && requests.length > 0 && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

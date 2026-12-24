@@ -25,7 +25,6 @@ type DonationRequestFieldsProps = {
   idPrefix?: string;
 };
 
-// Shared form fields used by both Create and Edit donation request forms.
 const DonationRequestFields = ({
   defaultValues = {},
   idPrefix = "",

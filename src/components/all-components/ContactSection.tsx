@@ -20,7 +20,6 @@ const ContactSection = () => {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // Basic client-side validation only (no backend endpoint yet)
     const newErrors: FormErrors = {};
 
     if (!name.trim()) {
@@ -64,7 +63,6 @@ const ContactSection = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-5">
-          {/* Contact Info */}
           <div className="flex flex-col gap-4 lg:col-span-2">
             <div className="flex items-start gap-3 rounded-2xl border border-red-100 bg-red-50/60 p-5">
               <Mail className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
@@ -97,7 +95,6 @@ const ContactSection = () => {
             </div>
           </div>
 
-          {/* Contact Form */}
           <form
             onSubmit={handleSubmit}
             noValidate

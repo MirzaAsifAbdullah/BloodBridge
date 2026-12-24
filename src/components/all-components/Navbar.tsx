@@ -45,7 +45,6 @@ const Navbar = () => {
   return (
     <header className="sticky top-0 z-50 border-b border-red-100 bg-white/90 backdrop-blur-md">
       <nav className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-4 md:grid-cols-[1fr_auto_1fr]">
-        {/* Left: Logo */}
         <Link href="/" className="flex items-center gap-2.5 justify-self-start">
           <Image
             src="/logo.png"
@@ -60,7 +59,6 @@ const Navbar = () => {
           </span>
         </Link>
 
-        {/* Center: Navigation Links (desktop) */}
         <ul className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
@@ -74,7 +72,6 @@ const Navbar = () => {
           ))}
         </ul>
 
-        {/* Right: Auth section (desktop) */}
         <div className="hidden items-center justify-self-end md:flex">
           {isPending ? (
             <div className="h-9 w-24 animate-pulse rounded-full bg-red-100" />
@@ -145,7 +142,6 @@ const Navbar = () => {
           )}
         </div>
 
-        {/* Mobile Menu Button */}
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
@@ -157,7 +153,6 @@ const Navbar = () => {
         </button>
       </nav>
 
-      {/* Mobile Menu */}
       {isOpen && (
         <div className="border-t border-red-100 bg-white px-4 py-4 md:hidden">
           <ul className="flex flex-col gap-1">

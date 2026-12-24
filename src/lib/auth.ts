@@ -60,7 +60,6 @@ export const auth = betterAuth({
         issuer: jwtIssuer,
         audience: jwtAudience,
         expirationTime: "15m",
-        // Keep role out of the JWT. Express loads the current role from MongoDB.
         definePayload: ({ user }) => ({
           name: user.name,
           email: user.email,
