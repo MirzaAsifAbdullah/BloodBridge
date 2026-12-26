@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🩸 BloodBridge – Blood Donation Platform
 
-## Getting Started
+**Live Website:** https://blood-bridge-nu-one.vercel.app
 
-First, run the development server:
+## 📌 About the Project
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+BloodBridge is a blood donation platform designed to connect blood donors with people who need blood. It makes finding donors, requesting blood donations, managing donation activities, and supporting blood donation initiatives easier.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The platform provides separate dashboards for Admins, Volunteers, and Donors, ensuring role-based access and efficient management of blood donation activities.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ✨ Key Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Find Blood Donors:** Search for registered donors by blood group, district, and upazila.
+- **Donation Requests:** Browse blood donation requests and view request details.
+- **Role-Based Dashboards:** Separate dashboards for Admin, Volunteer, and Donor.
+- **User Management:** Admins can manage users, block/unblock accounts, and assign roles.
+- **Donation Request Management:** Donors can create, update, and manage their own donation requests.
+- **Volunteer Management:** Volunteers can view donation requests and update donation statuses.
+- **Blood Donation History:** Track donation activities and donation records.
+- **Online Donations:** Support the platform through secure online payments using SSLCommerz.
+- **AI-Powered Chatbot:** Get basic information about blood donation, donor eligibility, preparation, and aftercare.
+- **Responsive Design:** User-friendly interface for desktop, tablet, and mobile devices.
 
-## Learn More
+## 🛠️ Technologies Used
 
-To learn more about Next.js, take a look at the following resources:
+### Frontend
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Backend
+- Node.js
+- Express.js
+- MongoDB
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Authentication & Security
+- Better Auth
+- JWT Authentication
+- Role-Based Authorization
 
-## Deploy on Vercel
+### Payment & AI Integration
+- SSLCommerz
+- Groq AI
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📦 Main NPM Packages
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Package | Purpose |
+|---|---|
+| `next` | React framework |
+| `react` | Frontend UI |
+| `typescript` | Type safety |
+| `tailwindcss` | Styling |
+| `better-auth` | Authentication |
+| `mongodb` | Database connection |
+| `express` | Backend API |
+| `jose` | JWT verification |
+| `dotenv` | Environment configuration |
+| `sslcommerz-lts` | Payment integration |
+
+Other packages are used for UI components, icons, form handling, and additional functionality.
+
+## 👥 User Roles
+
+- **Admin:** Manage users, donation requests, and platform activities.
+- **Volunteer:** View donation requests and update donation statuses.
+- **Donor:** Find donation opportunities, create and manage donation requests, and support the platform financially.
+
+## 🌐 Live Demo
+
+Visit BloodBridge: https://blood-bridge-nu-one.vercel.app
+
+---
+
+**BloodBridge – Connecting Lives Through Blood Donation. ❤️**
