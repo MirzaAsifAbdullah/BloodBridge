@@ -26,6 +26,8 @@ export const DIVISIONS = [
 const DISTRICT_DIVISIONS: Record<string, string[]> = {
   Dhaka: [
     "Dhaka",
+    "Dhaka Metropolitan North",
+    "Dhaka Metropolitan South",
     "Faridpur",
     "Gazipur",
     "Gopalganj",

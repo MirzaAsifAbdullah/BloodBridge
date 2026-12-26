@@ -1,5 +1,6 @@
 // Bangladesh districts and upazilas used by the public donor search.
 // Source: Bangladesh administrative geography dataset (64 districts, 497 upazilas).
+// Also includes Dhaka Metropolitan North/South as additional search options.
 
 export const DISTRICTS = [
   "Bagerhat",
@@ -16,6 +17,8 @@ export const DISTRICTS = [
   "Cox's Bazar",
   "Cumilla",
   "Dhaka",
+  "Dhaka Metropolitan North",
+  "Dhaka Metropolitan South",
   "Dinajpur",
   "Faridpur",
   "Feni",
@@ -122,6 +125,16 @@ export const UPAZILAS_BY_DISTRICT: Record<District, readonly string[]> = {
   ],
   "Dhaka": [
     "Dhamrai", "Dohar", "Keraniganj", "Nawabganj", "Savar"
+  ],
+  "Dhaka Metropolitan North": [
+    "Airport", "Banani", "Badda", "Dakshinkhan", "Darus Salam", "Gulshan", "Kafrul",
+    "Khilkhet", "Mirpur", "Pallabi", "Rampura", "Shah Ali", "Sher-e-Bangla Nagar",
+    "Tejgaon", "Turag", "Uttara", "Uttarkhan", "Vatara"
+  ],
+  "Dhaka Metropolitan South": [
+    "Bangshal", "Chawkbazar", "Dhanmondi", "Demra", "Gendaria", "Hazaribagh", "Jatrabari",
+    "Kadamtali", "Kalabagan", "Kotwali", "Lalbagh", "Motijheel", "Mugda", "New Market",
+    "Paltan", "Ramna", "Sabujbagh", "Shahbagh", "Shyampur", "Sutrapur", "Wari"
   ],
   "Dinajpur": [
     "Birampur", "Birganj", "Birol", "Bochaganj", "Chirirbandar", "Dinajpur Sadar", "Fulbari",
