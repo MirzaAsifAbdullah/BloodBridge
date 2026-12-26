@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { notifyError, notifyRed } from "@/lib/toast";
 import CustomButton from "./CustomButton";
 import {
   DropdownMenu,
@@ -36,10 +37,20 @@ const Navbar = () => {
   const user = session?.user;
 
   const handleLogout = async () => {
-    await authClient.signOut();
-    setIsOpen(false);
-    router.push("/");
-    router.refresh();
+    try {
+      const { error } = await authClient.signOut();
+
+      if (error) {
+        throw new Error(error.message || "Failed to log out");
+      }
+
+      setIsOpen(false);
+      notifyRed("Logged out successfully");
+      router.push("/");
+      router.refresh();
+    } catch (err) {
+      notifyError(err instanceof Error ? err.message : "Failed to log out");
+    }
   };
 
   return (

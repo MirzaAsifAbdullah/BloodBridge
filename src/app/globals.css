@@ -128,3 +128,30 @@
     @apply font-sans;
   }
 }
+
+/* BloodBridge red theme for react-toastify auth notifications */
+.Toastify__toast.bb-toast-red,
+.Toastify__toast.bb-toast-red.Toastify__toast-theme--colored {
+  background: linear-gradient(to right, #dc2626, #ef4444);
+  color: #ffffff;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  box-shadow: 0 10px 25px -5px rgba(220, 38, 38, 0.45);
+}
+
+.Toastify__toast.bb-toast-red .Toastify__toast-icon svg {
+  fill: #ffffff;
+}
+
+.Toastify__toast.bb-toast-red .Toastify__progress-bar {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.Toastify__toast.bb-toast-red .Toastify__close-button {
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+.Toastify__toast.bb-toast-red .Toastify__close-button:hover {
+  opacity: 1;
+}

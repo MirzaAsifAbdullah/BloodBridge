@@ -15,6 +15,7 @@ import {
   Users,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { notifyError, notifyRed } from "@/lib/toast";
 import {
   Sidebar,
   SidebarContent,
@@ -133,9 +134,19 @@ const DashboardSidebar = ({ role }: { role: DashboardRole }) => {
   const { title, links } = roleConfig[role];
 
   const handleLogout = async () => {
-    await authClient.signOut();
-    router.push("/");
-    router.refresh();
+    try {
+      const { error } = await authClient.signOut();
+
+      if (error) {
+        throw new Error(error.message || "Failed to log out");
+      }
+
+      notifyRed("Logged out successfully");
+      router.push("/");
+      router.refresh();
+    } catch (err) {
+      notifyError(err instanceof Error ? err.message : "Failed to log out");
+    }
   };
 
   return (

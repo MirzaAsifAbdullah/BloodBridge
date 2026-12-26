@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { HeartPulse } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { notifyError, notifySuccess } from "@/lib/toast";
 
 export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
@@ -47,11 +48,14 @@ export default function RegisterPage() {
         throw new Error(error.message);
       }
 
+      notifySuccess("Account created successfully");
+      await new Promise((resolve) => setTimeout(resolve, 700));
       window.location.href = "/dashboard";
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Something went wrong"
-      );
+      const message =
+        err instanceof Error ? err.message : "Something went wrong";
+      setError(message);
+      notifyError(message);
     } finally {
       setLoading(false);
     }
