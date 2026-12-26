@@ -1,13 +1,15 @@
 export type Donor = {
   _id: string;
   name: string;
-  email?: string;
   image?: string;
   bloodGroup?: string;
   division?: string;
   district?: string;
   upazila?: string;
-  phone?: string;
+};
+
+export type DonorDetails = Omit<Donor, "division"> & {
+  email?: string;
 };
 
 export const DIVISIONS = [

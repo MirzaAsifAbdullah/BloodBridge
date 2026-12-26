@@ -7,9 +7,7 @@ import {
   AlertCircle,
   ArrowLeft,
   Droplets,
-  Mail,
   MapPin,
-  Phone,
   RefreshCw,
   UserRound,
 } from "lucide-react";
@@ -202,39 +200,6 @@ const DonorDetailsContent = () => {
                 </div>
               </div>
             </div>
-
-            {(donor.phone || donor.email) && (
-              <div className="border-t border-gray-100 pt-6">
-                <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-red-700">
-                  Contact Information
-                </h2>
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  {donor.phone ? (
-                    <div className="flex items-start gap-3 text-sm">
-                      <Phone className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
-                      <div>
-                        <p className="text-xs text-gray-500">Phone</p>
-                        <p className="font-medium text-gray-900">
-                          {donor.phone}
-                        </p>
-                      </div>
-                    </div>
-                  ) : null}
-
-                  {donor.email ? (
-                    <div className="flex items-start gap-3 text-sm">
-                      <Mail className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
-                      <div className="min-w-0">
-                        <p className="text-xs text-gray-500">Email</p>
-                        <p className="break-all font-medium text-gray-900">
-                          {donor.email}
-                        </p>
-                      </div>
-                    </div>
-                  ) : null}
-                </div>
-              </div>
-            )}
           </CardContent>
         </Card>
       )}

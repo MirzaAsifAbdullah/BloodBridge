@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       {
+        source: "/donation-request",
+        destination: "/donation-requests",
+        permanent: false,
+      },
+      {
         source: "/donation-request/:id",
         destination: "/donation-requests/:id",
         permanent: false,

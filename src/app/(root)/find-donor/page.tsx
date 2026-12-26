@@ -1,25 +1,24 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import { useEffect, useState } from "react";
 import {
   AlertCircle,
-  CalendarDays,
-  Clock,
   Droplets,
   Eye,
-  Hospital,
   Inbox,
   MapPin,
   RefreshCw,
+  Search,
   UserRound,
-  X,
 } from "lucide-react";
 import { getData } from "@/lib/fetch";
-import { formatDonationDate, type DonationRequest } from "@/lib/donation";
-import { DIVISIONS, getDivisionForDistrict } from "@/lib/donor";
+import { getDonorDivision, type Donor } from "@/lib/donor";
+import DonorDetailsDialog from "@/components/all-components/DonorDetailsDialog";
+import {
+  DISTRICTS,
+  getUpazilasForDistrict,
+} from "@/lib/bangladesh-locations";
 import { BLOOD_GROUPS } from "@/components/dashboard/DonationRequestFields";
-import DonationStatusBadge from "@/components/dashboard/DonationStatusBadge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -36,109 +35,116 @@ import {
   NativeSelectOption,
 } from "@/components/ui/native-select";
 
-type RequestsResponse = {
-  requests: DonationRequest[];
+type DonorsResponse = {
+  donors: Donor[];
   total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
 };
 
-const ALL_OPTION = "all";
-const PAGE_LIMIT = 50;
-
-const fetchAllPendingRequests = async () => {
-  const firstPage = await getData<RequestsResponse>(
-    `/requests?page=1&limit=${PAGE_LIMIT}`
-  );
-
-  const totalPages = firstPage.totalPages || 0;
-  if (totalPages <= 1) return firstPage.requests || [];
-
-  const remainingPages = Array.from(
-    { length: totalPages - 1 },
-    (_, index) => index + 2
-  );
-
-  const otherPages = await Promise.all(
-    remainingPages.map((page) =>
-      getData<RequestsResponse>(
-        `/requests?page=${page}&limit=${PAGE_LIMIT}`
-      )
-    )
-  );
-
-  return [
-    ...(firstPage.requests || []),
-    ...otherPages.flatMap((result) => result.requests || []),
-  ];
+type DonorSearchQuery = {
+  bloodGroup: string;
+  district: string;
+  upazila: string;
 };
+
+const selectClass =
+  "w-full [&_select]:h-10 [&_select]:rounded-lg [&_select]:border-gray-200 [&_select]:bg-white [&_select]:px-3 [&_select]:text-sm [&_select]:text-gray-900";
 
 const FindDonorPage = () => {
-  const [requests, setRequests] = useState<DonationRequest[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [reloadKey, setReloadKey] = useState(0);
+  const [bloodGroup, setBloodGroup] = useState("");
+  const [district, setDistrict] = useState("");
+  const [upazila, setUpazila] = useState("");
 
-  const [bloodGroupFilter, setBloodGroupFilter] = useState(ALL_OPTION);
-  const [divisionFilter, setDivisionFilter] = useState(ALL_OPTION);
+  const [searchQuery, setSearchQuery] = useState<DonorSearchQuery | null>(null);
+  const [donors, setDonors] = useState<Donor[]>([]);
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [formError, setFormError] = useState("");
+  const [hasSearched, setHasSearched] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
+  const [selectedDonorId, setSelectedDonorId] = useState<string | null>(null);
+
+  const upazilas = district ? getUpazilasForDistrict(district) : [];
 
   useEffect(() => {
+    if (!searchQuery) return;
+
     let active = true;
 
-    const loadRequests = async () => {
+    const loadDonors = async () => {
       try {
-        const data = await fetchAllPendingRequests();
+        const params = new URLSearchParams({
+          bloodGroup: searchQuery.bloodGroup,
+          district: searchQuery.district,
+        });
+
+        if (searchQuery.upazila) {
+          params.set("upazila", searchQuery.upazila);
+        }
+
+        const data = await getData<DonorsResponse>(
+          `/donors?${params.toString()}`
+        );
         if (!active) return;
 
-        setRequests(data);
+        setDonors(data.donors || []);
+        setTotal(data.total ?? data.donors?.length ?? 0);
         setError("");
       } catch (err) {
         if (!active) return;
 
-        setRequests([]);
+        setDonors([]);
+        setTotal(0);
         setError(
           err instanceof Error
             ? err.message
-            : "Failed to load donation requests. Please try again."
+            : "Failed to load donors. Please try again."
         );
       } finally {
         if (active) setLoading(false);
       }
     };
 
-    loadRequests();
+    loadDonors();
 
     return () => {
       active = false;
     };
-  }, [reloadKey]);
+  }, [searchQuery, reloadKey]);
 
-  const filteredRequests = useMemo(() => {
-    return requests.filter((request) => {
-      const matchesBloodGroup =
-        bloodGroupFilter === ALL_OPTION ||
-        request.bloodGroup === bloodGroupFilter;
-      const matchesDivision =
-        divisionFilter === ALL_OPTION ||
-        getDivisionForDistrict(request.recipientDistrict) === divisionFilter;
+  const handleDistrictChange = (value: string) => {
+    setDistrict(value);
+    setUpazila("");
+    setFormError("");
+  };
 
-      return matchesBloodGroup && matchesDivision;
+  const handleSearch = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (!bloodGroup || !district) {
+      setFormError("Please select a blood group and district to search.");
+      return;
+    }
+
+    setFormError("");
+    setError("");
+    setDonors([]);
+    setTotal(0);
+    setHasSearched(true);
+    setLoading(true);
+    setSelectedDonorId(null);
+    setSearchQuery({
+      bloodGroup,
+      district,
+      upazila: district ? upazila : "",
     });
-  }, [requests, bloodGroupFilter, divisionFilter]);
-
-  const hasActiveFilters =
-    bloodGroupFilter !== ALL_OPTION || divisionFilter !== ALL_OPTION;
+  };
 
   const handleRetry = () => {
+    if (!searchQuery) return;
     setLoading(true);
     setError("");
     setReloadKey((count) => count + 1);
-  };
-
-  const handleResetFilters = () => {
-    setBloodGroupFilter(ALL_OPTION);
-    setDivisionFilter(ALL_OPTION);
   };
 
   return (
@@ -153,8 +159,8 @@ const FindDonorPage = () => {
               Find Donor
             </h1>
             <p className="mt-2 text-sm text-red-100 sm:text-base">
-              Browse pending blood donation requests and filter by blood group
-              or division.
+              Search registered blood donors by blood group, district, and
+              upazila.
             </p>
           </div>
         </div>
@@ -162,78 +168,122 @@ const FindDonorPage = () => {
 
       <Card className="mb-8 rounded-2xl border-red-100 shadow-sm">
         <CardHeader className="border-b border-gray-100">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <CardTitle className="text-lg text-gray-900">
-                Filter Donation Requests
-              </CardTitle>
-              <CardDescription>
-                Combine blood group and division filters to find matching
-                requests.
-              </CardDescription>
-            </div>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleResetFilters}
-              disabled={!hasActiveFilters}
-              className="w-fit border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800"
-            >
-              <X className="h-4 w-4" />
-              Reset Filters
-            </Button>
-          </div>
+          <CardTitle className="text-lg text-gray-900">
+            Search Donors
+          </CardTitle>
+          <CardDescription>
+            Select a blood group and district, then optionally narrow the
+            search by upazila.
+          </CardDescription>
         </CardHeader>
 
         <CardContent className="pt-6">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label htmlFor="request-blood-group">Blood Group</Label>
-              <NativeSelect
-                id="request-blood-group"
-                value={bloodGroupFilter}
-                onChange={(e) => setBloodGroupFilter(e.target.value)}
-                className="w-full [&_select]:h-10 [&_select]:rounded-lg [&_select]:border-gray-200 [&_select]:bg-white [&_select]:px-3 [&_select]:text-sm [&_select]:text-gray-900"
-              >
-                <NativeSelectOption value={ALL_OPTION}>
-                  All Blood Groups
-                </NativeSelectOption>
-                {BLOOD_GROUPS.map((group) => (
-                  <NativeSelectOption key={group} value={group}>
-                    {group}
+          <form onSubmit={handleSearch} noValidate>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="space-y-1.5">
+                <Label htmlFor="donor-blood-group">Blood Group *</Label>
+                <NativeSelect
+                  id="donor-blood-group"
+                  value={bloodGroup}
+                  onChange={(e) => {
+                    setBloodGroup(e.target.value);
+                    setFormError("");
+                  }}
+                  required
+                  aria-invalid={formError && !bloodGroup ? true : undefined}
+                  className={selectClass}
+                >
+                  {BLOOD_GROUPS.map((group) => (
+                    <NativeSelectOption key={group} value={group}>
+                      {group}
+                    </NativeSelectOption>
+                  ))}
+                </NativeSelect>
+              </div>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="donor-district">District *</Label>
+                <NativeSelect
+                  id="donor-district"
+                  value={district}
+                  onChange={(e) => handleDistrictChange(e.target.value)}
+                  required
+                  aria-invalid={formError && !district ? true : undefined}
+                  className={selectClass}
+                >
+                  <NativeSelectOption value="">
+                    Select district
                   </NativeSelectOption>
-                ))}
-              </NativeSelect>
+                  {DISTRICTS.map((item) => (
+                    <NativeSelectOption key={item} value={item}>
+                      {item}
+                    </NativeSelectOption>
+                  ))}
+                </NativeSelect>
+              </div>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="donor-upazila">Upazila</Label>
+                <NativeSelect
+                  id="donor-upazila"
+                  value={upazila}
+                  onChange={(e) => setUpazila(e.target.value)}
+                  disabled={!district}
+                  className={selectClass}
+                >
+                  <NativeSelectOption value="">
+                    {district ? "All upazilas" : "Select district first"}
+                  </NativeSelectOption>
+                  {upazilas.map((item) => (
+                    <NativeSelectOption key={item} value={item}>
+                      {item}
+                    </NativeSelectOption>
+                  ))}
+                </NativeSelect>
+              </div>
             </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="request-division">Division</Label>
-              <NativeSelect
-                id="request-division"
-                value={divisionFilter}
-                onChange={(e) => setDivisionFilter(e.target.value)}
-                className="w-full [&_select]:h-10 [&_select]:rounded-lg [&_select]:border-gray-200 [&_select]:bg-white [&_select]:px-3 [&_select]:text-sm [&_select]:text-gray-900"
+            {formError && (
+              <p className="mt-3 text-sm text-red-600" role="alert">
+                {formError}
+              </p>
+            )}
+
+            <div className="mt-5 flex justify-end">
+              <Button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-gradient-to-r from-red-600 to-red-500 text-white hover:from-red-700 hover:to-red-600 sm:w-auto"
               >
-                <NativeSelectOption value={ALL_OPTION}>
-                  All Divisions
-                </NativeSelectOption>
-                {DIVISIONS.map((division) => (
-                  <NativeSelectOption key={division} value={division}>
-                    {division}
-                  </NativeSelectOption>
-                ))}
-              </NativeSelect>
+                <Search className="h-4 w-4" />
+                {loading ? "Searching..." : "Search Donors"}
+              </Button>
             </div>
-          </div>
+          </form>
         </CardContent>
       </Card>
+
+      {!hasSearched && !loading && (
+        <div className="mx-auto max-w-md rounded-2xl border border-red-100 bg-white p-8 text-center shadow-sm">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
+            <Search className="h-6 w-6" />
+          </div>
+          <h2 className="mt-4 text-lg font-semibold text-gray-900">
+            Start your donor search
+          </h2>
+          <p className="mt-2 text-sm text-gray-600">
+            Choose a blood group and district, then click Search Donors to see
+            matching registered donors.
+          </p>
+        </div>
+      )}
 
       {loading && (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3, 4, 5, 6].map((item) => (
             <div
               key={item}
-              className="h-80 animate-pulse rounded-2xl border border-red-100 bg-white shadow-sm"
+              className="h-72 animate-pulse rounded-2xl border border-red-100 bg-white shadow-sm"
             />
           ))}
         </div>
@@ -245,7 +295,7 @@ const FindDonorPage = () => {
             <AlertCircle className="h-6 w-6" />
           </div>
           <h2 className="mt-4 text-lg font-semibold text-gray-900">
-            Could not load donation requests
+            Could not load donors
           </h2>
           <p className="mt-2 text-sm text-gray-600">{error}</p>
           <Button
@@ -259,54 +309,39 @@ const FindDonorPage = () => {
         </div>
       )}
 
-      {!loading && !error && filteredRequests.length === 0 && (
+      {!loading && !error && hasSearched && donors.length === 0 && (
         <div className="mx-auto max-w-md rounded-2xl border border-red-100 bg-white p-8 text-center shadow-sm">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
             <Inbox className="h-6 w-6" />
           </div>
           <h2 className="mt-4 text-lg font-semibold text-gray-900">
-            {hasActiveFilters
-              ? "No matching donation requests found"
-              : "No donation requests available"}
+            No matching donors found
           </h2>
           <p className="mt-2 text-sm text-gray-600">
-            {hasActiveFilters
-              ? "Try changing the blood group or division filter to find more requests."
-              : "There are no blood donation requests to show right now. Please check back later."}
+            No registered donors match the selected blood group and location.
+            Try changing the district or upazila.
           </p>
-          {hasActiveFilters && (
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleResetFilters}
-              className="mt-5 border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800"
-            >
-              <X className="h-4 w-4" />
-              Reset Filters
-            </Button>
-          )}
         </div>
       )}
 
-      {!loading && !error && filteredRequests.length > 0 && (
+      {!loading && !error && hasSearched && donors.length > 0 && (
         <div className="space-y-5">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <h2 className="text-lg font-semibold text-gray-900">
-              Donation Requests
+              Matching Donors
             </h2>
             <p className="text-sm text-gray-500">
-              Showing {filteredRequests.length} of {requests.length} requests
+              Showing {donors.length} of {total} donors
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredRequests.map((request) => {
-              const division =
-                getDivisionForDistrict(request.recipientDistrict) || "Not set";
+            {donors.map((donor) => {
+              const division = getDonorDivision(donor) || "Not set";
 
               return (
                 <Card
-                  key={request._id}
+                  key={donor._id}
                   className="flex h-full flex-col rounded-2xl border-red-100 shadow-sm transition-shadow hover:shadow-md"
                 >
                   <CardHeader className="border-b border-gray-100">
@@ -317,18 +352,20 @@ const FindDonorPage = () => {
                         </span>
                         <div className="min-w-0">
                           <CardTitle className="truncate text-lg text-gray-900">
-                            {request.recipientName || "Unnamed recipient"}
+                            {donor.name || "Unnamed donor"}
                           </CardTitle>
                           <p className="mt-1 flex items-center gap-1.5 text-sm text-gray-500">
                             <MapPin className="h-3.5 w-3.5 shrink-0 text-red-600" />
                             <span className="truncate">
-                              {division}, {request.recipientDistrict}
+                              {[donor.district, donor.upazila]
+                                .filter(Boolean)
+                                .join(", ") || "Location not set"}
                             </span>
                           </p>
                         </div>
                       </div>
                       <Badge className="shrink-0 bg-red-600 text-sm font-bold text-white hover:bg-red-600">
-                        {request.bloodGroup || "N/A"}
+                        {donor.bloodGroup || "N/A"}
                       </Badge>
                     </div>
                   </CardHeader>
@@ -348,7 +385,7 @@ const FindDonorPage = () => {
                         <div>
                           <p className="text-xs text-gray-500">District</p>
                           <p className="font-medium text-gray-900">
-                            {request.recipientDistrict || "Not set"}
+                            {donor.district || "Not set"}
                           </p>
                         </div>
                       </div>
@@ -357,55 +394,22 @@ const FindDonorPage = () => {
                         <div>
                           <p className="text-xs text-gray-500">Upazila</p>
                           <p className="font-medium text-gray-900">
-                            {request.recipientUpazila || "Not set"}
+                            {donor.upazila || "Not set"}
                           </p>
                         </div>
                       </div>
-                    </div>
-
-                    <div className="flex items-start gap-2.5">
-                      <Hospital className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
-                      <div className="min-w-0">
-                        <p className="text-xs text-gray-500">Hospital</p>
-                        <p className="break-words font-medium text-gray-900">
-                          {request.hospitalName || "Not set"}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-2.5 border-t border-gray-100 pt-3">
-                      <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
-                      <div>
-                        <p className="text-xs text-gray-500">
-                          Donation Date &amp; Time
-                        </p>
-                        <p className="flex flex-wrap items-center gap-1.5 font-medium text-gray-900">
-                          {formatDonationDate(request.donationDate)}
-                          <span className="inline-flex items-center gap-1 text-xs text-gray-500">
-                            <Clock className="h-3 w-3" />
-                            {request.donationTime || "Not set"}
-                          </span>
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between border-t border-gray-100 pt-3">
-                      <span className="text-xs text-gray-500">Status</span>
-                      <DonationStatusBadge status={request.status} />
                     </div>
                   </CardContent>
 
                   <CardFooter className="border-t border-gray-100 pt-4">
                     <Button
-                      nativeButton={false}
+                      type="button"
                       variant="outline"
-                      render={
-                        <Link href={`/donation-requests/${request._id}`} />
-                      }
+                      onClick={() => setSelectedDonorId(donor._id)}
                       className="w-full border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800"
                     >
                       <Eye className="h-4 w-4" />
-                      View
+                      View Details
                     </Button>
                   </CardFooter>
                 </Card>
@@ -414,6 +418,13 @@ const FindDonorPage = () => {
           </div>
         </div>
       )}
+
+      <DonorDetailsDialog
+        donorId={selectedDonorId}
+        onOpenChange={(open) => {
+          if (!open) setSelectedDonorId(null);
+        }}
+      />
     </section>
   );
 };
